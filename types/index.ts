@@ -15,6 +15,7 @@ export interface ProjectLinks {
 export interface Project {
   id: number;
   image: string;
+  mobileImage?: string;
   technologies: ProjectTechnology[];
   links: ProjectLinks;
 }
@@ -49,6 +50,7 @@ export interface PortfolioContent {
     keywords: string;
   };
   navigation: {
+    skip: string;
     primaryLabel: string;
     mobileLabel: string;
     openMenu: string;
@@ -61,27 +63,26 @@ export interface PortfolioContent {
     github: string;
     email: string;
   };
-  hero: {
-    eyebrow: string;
-    titlePrefix: string;
-    titleEmphasis: string;
-    titleSuffix: string;
-    description: string;
-    contactCta: string;
-  };
+  role: string;
+  hero: { location: string; work: string; description: string; contactCta: string };
   about: {
     title: string;
     description: string[];
+    agents: { title: string; workflow: string; context: string; example: string; link: string };
     highlights: Array<{ title: string; description: string }>;
   };
   experience: {
+    more: string;
     title: string;
-    items: Record<number, {
-      position: string;
-      startDate: string;
-      endDate: string;
-      highlights: string[];
-    }>;
+    items: Record<
+      number,
+      {
+        position: string;
+        startDate: string;
+        endDate: string;
+        highlights: string[];
+      }
+    >;
   };
   projects: {
     title: string;
@@ -90,13 +91,20 @@ export interface PortfolioContent {
     items: Record<number, { title: string; description: string }>;
   };
   contact: {
+    heading: string;
+    intro: string;
+    write: string;
+    connect: string;
+    code: string;
+    github: string;
+    copy: string;
+    copied: string;
+    failed: string;
     title: string;
     email: string;
     linkedin: string;
   };
-  footer: {
-    role: string;
-  };
+
   music: {
     play: string;
     pause: string;

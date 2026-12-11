@@ -1,8 +1,19 @@
 import type { Project } from "@/types";
 
-// Fix #7: IDs de technologies ahora son globalmente únicos entre todos los proyectos.
-//         Formato: <projectId><techIndex> (ej: proyecto 1, tech 1 → id: 11)
 export const projects: Project[] = [
+  {
+    id: 1,
+    image: "/assets/projects/alley.jpg",
+    mobileImage: "/assets/projects/alley-mobile.jpg",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind", "GSAP"].map((title, i) => ({
+      id: 11 + i,
+      title,
+    })),
+    links: {
+      github: { url: "https://github.com/matiarias/portfolio-experimental" },
+      deploy: { url: "https://mati-arias-portfolio.vercel.app/" },
+    },
+  },
   {
     id: 2,
     image: "/assets/projects/videoclub-app.png",
@@ -157,5 +168,4 @@ export const projects: Project[] = [
       },
     },
   },
-
 ];

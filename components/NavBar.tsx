@@ -1,3 +1,4 @@
+import { contactLinks } from "@/data/contactLinks";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AiOutlineClose, AiOutlineMail, AiOutlineMenu } from "react-icons/ai";
@@ -9,6 +10,9 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 const NavBar = () => {
+  const trigger = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [active, setActive] = useState("#home");
   const [nav, setNav] = useState(false);
   const restoreScrollPosition = useRef(true);
   const content = usePortfolioContent();
@@ -23,16 +27,6 @@ const NavBar = () => {
     restoreScrollPosition.current = false;
     setNav(false);
   }, []);
-
-  useEffect(() => {
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeNav();
-    };
-
-    window.addEventListener("keydown", closeOnEscape);
-
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [closeNav]);
 
   useEffect(() => {
     const desktopViewport = window.matchMedia("(min-width: 768px)");
@@ -83,10 +77,44 @@ const NavBar = () => {
   }, [nav]);
 
   const navLinks = content.navigation.links;
+  useEffect(() => {
+    const sections = navLinks.map((link) => document.querySelector(link.href));
+    const update = () => {
+      const last = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      setActive(
+        last
+          ? "#contact"
+          : navLinks[
+              sections.reduce<number>(
+                (idx, section, i) =>
+                  section && section.getBoundingClientRect().top <= 120 ? i : idx,
+                0,
+              )
+            ].href,
+      );
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [navLinks]);
+  useIsomorphicLayoutEffect(() => {
+    if (!nav) return;
+    const modal = dialog.current;
+    modal?.showModal();
+    const opener = trigger.current;
+    return () => {
+      modal?.close();
+      opener?.focus({ preventScroll: true });
+    };
+  }, [nav]);
 
   return (
     <nav
-      className="fixed left-0 top-0 z-[100] h-16 w-full border-b border-violet-300/20 bg-cosmic-space/95"
+      className="fixed left-0 top-0 z-[100] h-16 w-full border-b border-lake-mist/20 bg-lake-ink/95"
       aria-label={content.navigation.primaryLabel}
     >
       <div className="mx-auto flex h-full max-w-6xl items-center justify-end px-5 md:justify-between md:px-10">
@@ -95,7 +123,8 @@ const NavBar = () => {
             <li key={href}>
               <Link
                 href={href}
-                className="nav-items text-base uppercase tracking-[1px] text-slate-200 md:text-xl 2xl:text-2xl"
+                aria-current={active === href ? "location" : undefined}
+                className="nav-items text-base text-lake-ivory"
               >
                 {label}
               </Link>
@@ -104,18 +133,12 @@ const NavBar = () => {
         </ul>
 
         <div className="flex items-center gap-2">
-          <div className="hidden md:block">
-            <LanguageSwitcher />
-          </div>
-
-          <div className="md:hidden">
-            <LanguageSwitcher />
-          </div>
-
+          <LanguageSwitcher />
           <button
             type="button"
+            ref={trigger}
             onClick={toggleNav}
-            className="rounded-full p-2 text-slate-200 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cosmic-cyan-300 md:hidden"
+            className="rounded-full p-2 text-lake-ivory transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lake-mist md:hidden"
             aria-label={nav ? content.navigation.closeMenu : content.navigation.openMenu}
             aria-controls="mobile-navigation"
             aria-expanded={nav}
@@ -126,23 +149,25 @@ const NavBar = () => {
       </div>
 
       {nav && (
-        <div
-          className="fixed inset-0 z-[110] bg-cosmic-space/85 md:hidden"
+        <dialog
+          ref={dialog}
+          aria-label={content.navigation.mobileLabel}
+          onCancel={closeNav}
+          className="fixed inset-0 m-0 max-h-none max-w-none w-full h-[100dvh] bg-transparent text-lake-ivory backdrop:bg-lake-ink/85 md:hidden"
           onClick={closeNav}
         >
           <div
             id="mobile-navigation"
-            role="dialog"
-            aria-modal="true"
+
             aria-label={content.navigation.mobileLabel}
-            className="flex h-[100dvh] w-[min(22rem,88vw)] flex-col overflow-y-auto border-r border-violet-300/20 bg-cosmic-space px-5"
+            className="flex h-[100dvh] w-[min(22rem,88vw)] flex-col overflow-y-auto border-r border-lake-mist/20 bg-lake-ink/90 backdrop-blur-xl px-5"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="relative flex h-20 items-center justify-end">
               <button
                 type="button"
                 onClick={closeNav}
-                className="rounded-full border border-violet-300/20 p-2 text-slate-200 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cosmic-cyan-300"
+                className="rounded-full border border-lake-mist/20 p-2 text-lake-ivory transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lake-mist"
                 aria-label={content.navigation.closeMenu}
               >
                 <AiOutlineClose size={24} />
@@ -150,7 +175,7 @@ const NavBar = () => {
 
               <span
                 aria-hidden="true"
-                className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-cosmic-signal-400 via-violet-500/60 to-transparent"
+                className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-lake-peach via-lake-mist/60 to-transparent"
               />
             </div>
 
@@ -159,8 +184,9 @@ const NavBar = () => {
                 <li key={href}>
                   <Link
                     href={href}
+                    aria-current={active === href ? "location" : undefined}
                     onClick={handleNavigation}
-                    className="block border-l-2 border-transparent rounded-r-lg px-4 py-3 text-lg uppercase tracking-[0.08em] text-slate-200 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cosmic-cyan-300"
+                    className="block border-l-2 border-transparent aria-[current=location]:border-lake-peach rounded-r-lg px-4 py-3 text-lg uppercase tracking-[0.08em] text-lake-ivory transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lake-mist"
                   >
                     {label}
                   </Link>
@@ -170,40 +196,40 @@ const NavBar = () => {
 
             <div
               aria-hidden="true"
-              className="mt-auto h-px w-full bg-gradient-to-r from-cosmic-signal-400 via-violet-500/60 to-transparent"
+              className="mt-auto h-px w-full bg-gradient-to-r from-lake-peach via-lake-mist/60 to-transparent"
             />
 
             <div className="flex items-center gap-3 py-8">
               <a
-                href="https://www.linkedin.com/in/matiasarias27"
+                href={contactLinks.linkedin}
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label={content.social.linkedin}
-                className="rounded-full border border-cosmic-cyan-300/30 bg-violet-950/60 p-3 text-slate-100 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cosmic-cyan-300"
+                className="rounded-full border border-lake-mist/30 bg-lake-surface p-3 text-lake-ivory transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lake-mist"
               >
                 <BsLinkedin size={20} />
               </a>
 
               <a
-                href="https://github.com/matiarias"
+                href={contactLinks.github}
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label={content.social.github}
-                className="rounded-full border border-cosmic-cyan-300/30 bg-violet-950/60 p-3 text-slate-100 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cosmic-cyan-300"
+                className="rounded-full border border-lake-mist/30 bg-lake-surface p-3 text-lake-ivory transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lake-mist"
               >
                 <BsGithub size={20} />
               </a>
 
               <a
-                href="mailto:maticarlosarias@gmail.com"
+                href={contactLinks.email}
                 aria-label={content.social.email}
-                className="rounded-full border border-cosmic-cyan-300/30 bg-violet-950/60 p-3 text-slate-100 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cosmic-cyan-300"
+                className="rounded-full border border-lake-mist/30 bg-lake-surface p-3 text-lake-ivory transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lake-mist"
               >
                 <AiOutlineMail size={20} />
               </a>
             </div>
           </div>
-        </div>
+        </dialog>
       )}
     </nav>
   );

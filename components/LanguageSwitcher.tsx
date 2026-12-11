@@ -11,7 +11,7 @@ const LanguageSwitcher = () => {
   const changeLanguage = (locale: PortfolioLocale) => {
     if (locale === activeLocale) return;
 
-    void router.push(router.pathname, router.asPath, {
+    void router.push(router.pathname, router.asPath.split("#")[0] + window.location.hash, {
       locale,
       scroll: false,
     });
@@ -21,7 +21,7 @@ const LanguageSwitcher = () => {
     <div
       role="group"
       aria-label={content.navigation.changeLanguage}
-      className="inline-flex overflow-hidden rounded-full border border-violet-300/25 bg-violet-950/60 p-1 text-xs font-bold tracking-[0.12em]"
+      className="inline-flex overflow-hidden rounded-full border border-lake-mist/25 bg-lake-surface p-1 text-xs font-bold tracking-[0.12em]"
     >
       {(["en", "es"] as PortfolioLocale[]).map((locale) => {
         const isActive = locale === activeLocale;
@@ -32,7 +32,7 @@ const LanguageSwitcher = () => {
             type="button"
             onClick={() => changeLanguage(locale)}
             aria-pressed={isActive}
-            className={`rounded-full px-3 py-1.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cosmic-cyan-300 ${isActive ? "bg-cosmic-signal-300 text-cosmic-space" : "text-slate-300 md:hover:bg-cosmic-cyan-300/10 md:hover:text-cosmic-cyan-200"}`}
+            className={`rounded-full min-w-11 min-h-11 transition focus-visible:outline-lake-ivory focus-visible:outline-offset-0 ${isActive ? "bg-lake-peach text-lake-ink" : "text-lake-muted hover:bg-lake-mist/10 hover:text-lake-mist"}`}
           >
             {locale.toUpperCase()}
           </button>

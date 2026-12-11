@@ -3,9 +3,11 @@ import type { PortfolioContent, PortfolioLocale } from "@/types";
 export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
   en: {
     metadata: {
-      title: "Matias Arias | Frontend Engineer — React, TypeScript, Node.js & NestJS",
-      description: "Frontend Engineer specializing in React, TypeScript, Node.js and NestJS. I build accessible, production-ready web products with agentic development workflows.",
-      keywords: "Frontend Engineer, React, TypeScript, Node.js, NestJS, Next.js, accessibility, WCAG, BFF development, agentic development, GitHub Copilot, Windsurf, Devin, Claude Code, Codex, banking products, investment products",
+      title: "Matias Arias | Software Engineer — React, TypeScript, Next.js, Node.js & NestJS",
+      description:
+        "Software Engineer specializing in frontend, accessibility and AI-assisted development with React, TypeScript, Next.js, Node.js and NestJS.",
+      keywords:
+        "Software Engineer, frontend, React, TypeScript, Node.js, NestJS, Next.js, accessibility, WCAG, BFF development, agentic development, MCP, GitHub Copilot, OpenCode, Devin, Claude Code, Codex, banking products, investment products",
     },
     navigation: {
       primaryLabel: "Primary navigation",
@@ -14,12 +16,28 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
       closeMenu: "Close navigation menu",
       changeLanguage: "Change language",
       links: [
-        { href: "#home", label: "Home" },
-        { href: "#about", label: "About" },
-        { href: "#experience", label: "Experience" },
-        { href: "#projects", label: "Projects" },
-        { href: "#contact", label: "Contact" },
+        {
+          href: "#home",
+          label: "Home",
+        },
+        {
+          href: "#about",
+          label: "About",
+        },
+        {
+          href: "#experience",
+          label: "Experience",
+        },
+        {
+          href: "#projects",
+          label: "Projects",
+        },
+        {
+          href: "#contact",
+          label: "Contact",
+        },
       ],
+      skip: "Skip to content",
     },
     social: {
       linkedin: "Visit Matias Arias's LinkedIn profile",
@@ -27,84 +45,140 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
       email: "Email Matias Arias",
     },
     hero: {
-      eyebrow: "Frontend Engineer",
-      titlePrefix: "Specializing in ",
-      titleEmphasis: "React, TypeScript,",
-      titleSuffix: " Node.js and NestJS.",
-      description: "I build accessible, production-ready web products with agentic development workflows.",
+      work: "View experience",
       contactCta: "Get in touch",
+      description:
+        "I build accessible interfaces with React, TypeScript and Next.js. I develop services with Node.js and NestJS and use AI agents throughout my work.",
+      location: "San Juan, Argentina",
     },
     about: {
       title: "About Me",
       description: [
-        "Frontend Engineer with 3+ years at Santander Tecnología Argentina, building production-critical banking and investment features with React and TypeScript.",
-        "Experienced in high-volume transactional systems, BFF development with Node.js/NestJS, and production incident resolution.",
-        "I integrate agentic workflows with GitHub Copilot, Windsurf, Devin, Claude Code and Codex into my daily development cycle.",
+        "I’m a Software Engineer based in San Juan, Argentina. I specialize in frontend engineering and care about keeping products accessible and easy to maintain as they grow.",
+        "I spent over three years on the Investments team at Santander Tecnología Argentina. I worked on web and mobile transactions, from the first designs in Figma to rollout, monitoring and incident resolution in production.",
       ],
       highlights: [
-        { title: "3+ years", description: "production engineering" },
-        { title: "Agentic workflows", description: "Copilot · Windsurf · Devin · Claude Code · Codex" },
-        { title: "React / TS", description: "frontend systems" },
-        { title: "BFF", description: "Node.js & NestJS" },
+        {
+          title: "Architecture and development",
+          description:
+            "I design reusable components and microfrontends with React, TypeScript and Next.js. I use Node.js and NestJS to build backends for frontends (BFFs) that tailor data to each interface.",
+        },
+        {
+          title: "Accessibility and quality",
+          description:
+            "I follow WCAG guidelines and test workflows with the NVDA screen reader. I automate unit, integration and end-to-end tests with Jest, Vitest, React Testing Library and Playwright.",
+        },
       ],
+      agents: {
+        title: "Working with AI agents",
+        workflow:
+          "I work with Claude Code, OpenAI Codex, OpenCode, GitHub Copilot and Devin. Before writing code, I explore technical options, turn requirements into specifications and put together a plan. I coordinate agents and subagents on specific tasks, such as investigating a failure or proposing test cases.",
+        context:
+          "I write project instructions, use skills to guide specialized tasks and connect agents to tools and sources of context through MCP.",
+        example:
+          "For Callejón de noche, I used OpenCode to plan the initial architecture and Codex to research and implement features. I set up GitHub Actions to run lint, type checks and tests. With Playwright, I verify in three browsers that music keeps playing when a dialog opens and stops when the visitor switches to reading mode. If a check fails, I track down the cause, fix the code and test the flow again.",
+        link: "Explore Callejón de noche",
+      },
     },
     experience: {
       title: "Experience",
       items: {
-        1: {
+        "1": {
           position: "Software Engineer",
           startDate: "SEP 2023",
           endDate: "JUN 2026",
           highlights: [
-            "Developed from scratch the new Dólar MEP buy/sell experience for Santander’s mobile banking app, partnering with UX/UI and owning Frontend, BFF, production rollout, and monitoring.",
-            "Built the External Accounts feature for the mobile Dólar MEP flow, owning Frontend and BFF development and enabling purchases through linked accounts from other banks and fintechs. Supports thousands of daily operations.",
-            "Owned the end-to-end development of the new Market & Tenders experiences for Home Banking, from Figma to production; enabled clients to explore market assets with pricing and daily performance and execute tender transactions, replacing legacy monolithic flows with scalable microfrontends and microservices.",
-            "Developed the Voluntary Corporate Events feature across Frontend and BFF, enabling clients to exchange assets from their holdings for available investment alternatives.",
-            "Resolved production incidents across investment products, coordinating with business teams and using Kibana and OpenShift to analyze logs, identify root causes, and validate fixes.",
+            "I built the mobile Dólar MEP trading flow from scratch with the design team. I owned the frontend, BFF, rollout and production monitoring.",
+            "I built External Accounts so customers could buy Dólar MEP with funds from other banks and fintechs. The flow handles thousands of transactions a day.",
+            "I replaced legacy Markets and Tenders flows with microfrontends and microservices. Customers can now check prices and daily performance and submit bids in one place.",
+            "I developed the frontend and BFF for Voluntary Corporate Events so customers could exchange assets in their portfolios for other investments.",
+            "I used Kibana and OpenShift to investigate production incidents, identify root causes and validate fixes with business teams.",
           ],
         },
-        2: {
+        "2": {
           position: "Software Engineer",
           startDate: "MAR 2023",
           endDate: "SEP 2023",
           highlights: [
-            "Refactored the complete Dólar MEP buy/sell transactional UI for Home Banking Web, replacing legacy frontend code with scalable React components and delivering a fully responsive experience across screen sizes.",
-            "Implemented accessibility improvements across Dólar MEP transactional flows on Web and Mobile, as well as the mobile investment holdings and market experience, applying WCAG best practices and validating accessibility with NVDA.",
-            "Led a full UI/UX refactor of the mobile investment holdings and market experience, enabling clients to review their holdings, explore market assets, and execute asset buy/sell operations, while resolving functional issues and monitoring production incidents.",
+            "I rebuilt the Dólar MEP trading interface for online banking with reusable React components that adapt to different screen sizes.",
+            "I improved accessibility for Dólar MEP on web and mobile and for mobile holdings and market screens. I applied WCAG guidelines and verified the flows with NVDA.",
+            "I redesigned the mobile investment experience so customers could review holdings, explore the market and trade assets. I also fixed bugs and monitored production incidents.",
           ],
         },
-        3: {
-          position: "Frontend Developer Intern",
+        "3": {
+          position: "Frontend Developer",
           startDate: "AUG 2022",
           endDate: "OCT 2022",
           highlights: [
-            "Refactored login and authentication interfaces using React, improving component structure, form validation, and maintainability across client-facing web projects.",
-            "Developed and refined responsive UI and landing page components, applying reusable CSS patterns and React best practices within real-world consulting projects.",
+            "I refactored React sign-in and authentication screens to simplify components and improve form validation.",
+            "I built responsive landing pages and interfaces for consulting clients with reusable React components and CSS.",
           ],
         },
       },
+      more: "More achievements",
     },
     projects: {
       title: "Projects",
       githubLabel: "GitHub",
       deployLabel: "View project",
       items: {
-        2: { title: "Videoclub App", description: "Movies app with a Netflix vibes. For the data requests i used TMDB Api. Built with Vite, React.js, JavaScript, TailwindCSS and Firebase." },
-        3: { title: "Search Images App", description: "A simple app to search different images and photos using the Pixabay API. I Built the app with React, JavaScript, Tailwind, react-router-dom-V6, react infinite scroll component, react toastify, lottie react and react icons." },
-        4: { title: "The Weather App", description: "A weather app built with React, JavaScript, Tailwind, React-hooks, Luxon.js. I used three APIs for the data. for the backgrounds images I used the unsplash API and for the weather data I used two open weather map APIs." },
-        5: { title: "The New York Times Books App", description: "This is an application to allow us find a list through diferent categories of the best sellers books by the new york times. I built the entire app with React, JavaScript and Tailwind." },
-        6: { title: "Poetry Quotes App", description: "Poetry ramdon quotes app gives you a ramdon quote everytime you click on the button. I built the app with React, JavaScript, Tailwind, react icons and framer motion for the animations." },
+        "1": {
+          title: "Callejón de noche",
+          description:
+            "Walk through a Tokyo alley with my cat Paris, or switch to reading mode to explore the same portfolio without animation.",
+        },
+        "2": {
+          title: "Videoclub App",
+          description: "Explore a streaming-inspired movie catalog with data from TMDB.",
+        },
+        "3": {
+          title: "Search Images App",
+          description: "Search Pixabay for photos and explore results with infinite scrolling.",
+        },
+        "4": {
+          title: "The Weather App",
+          description:
+            "Check the weather with data from OpenWeather and photos from Unsplash that change with your search.",
+        },
+        "5": {
+          title: "The New York Times Books App",
+          description: "Browse The New York Times bestseller lists by category.",
+        },
+        "6": {
+          title: "Poetry Quotes App",
+          description: "Reveal a random poetry quote with an animated transition on each click.",
+        },
       },
     },
-    contact: { title: "Contact", email: "Email", linkedin: "LinkedIn" },
-    footer: { role: "Frontend Engineer" },
-    music: { play: "Play background music", pause: "Pause background music", error: "Music could not be played." },
+    contact: {
+      title: "Contact",
+      email: "Email",
+      linkedin: "LinkedIn",
+      copy: "Copy email",
+      copied: "Email copied",
+      failed: "Select the email and copy it manually.",
+      heading: "Let’s work together",
+      intro:
+        "I’m open to remote Software Engineer roles. If you’re building a team or want to talk about a project, I’d love to hear from you.",
+      write: "Email me",
+      connect: "View profile",
+      code: "View repositories",
+      github: "GitHub",
+    },
+    music: {
+      play: "Play background music",
+      pause: "Pause background music",
+      error: "Music could not be played.",
+    },
+    role: "Software Engineer",
   },
   es: {
     metadata: {
-      title: "Matias Arias | Frontend Developer — React, TypeScript, Node.js y NestJS",
-      description: "Frontend Developer especializado en React, TypeScript, Node.js y NestJS. Desarrollo productos web accesibles y listos para producción con flujos de desarrollo asistidos por agentes.",
-      keywords: "Frontend Developer, React, TypeScript, Node.js, NestJS, Next.js, accesibilidad web, WCAG, desarrollo BFF, desarrollo asistido por agentes, GitHub Copilot, Windsurf, Devin, Claude Code, Codex, productos bancarios, productos de inversión",
+      title: "Matias Arias | Software Engineer — React, TypeScript, Next.js, Node.js y NestJS",
+      description:
+        "Software Engineer especializado en frontend, accesibilidad y desarrollo con agentes de IA. Trabajo con React, TypeScript, Next.js, Node.js y NestJS.",
+      keywords:
+        "Software Engineer, frontend, React, TypeScript, Node.js, NestJS, Next.js, accesibilidad web, WCAG, desarrollo BFF, desarrollo asistido por agentes, MCP, GitHub Copilot, OpenCode, Devin, Claude Code, Codex, productos bancarios, productos de inversión",
     },
     navigation: {
       primaryLabel: "Navegación principal",
@@ -113,12 +187,28 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
       closeMenu: "Cerrar menú de navegación",
       changeLanguage: "Cambiar idioma",
       links: [
-        { href: "#home", label: "Inicio" },
-        { href: "#about", label: "Sobre mí" },
-        { href: "#experience", label: "Experiencia" },
-        { href: "#projects", label: "Proyectos" },
-        { href: "#contact", label: "Contacto" },
+        {
+          href: "#home",
+          label: "Inicio",
+        },
+        {
+          href: "#about",
+          label: "Sobre mí",
+        },
+        {
+          href: "#experience",
+          label: "Experiencia",
+        },
+        {
+          href: "#projects",
+          label: "Proyectos",
+        },
+        {
+          href: "#contact",
+          label: "Contacto",
+        },
       ],
+      skip: "Saltar al contenido",
     },
     social: {
       linkedin: "Visitar el perfil de LinkedIn de Matias Arias",
@@ -126,77 +216,134 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
       email: "Enviar un email a Matias Arias",
     },
     hero: {
-      eyebrow: "Frontend Developer",
-      titlePrefix: "Especializado en ",
-      titleEmphasis: "React, TypeScript,",
-      titleSuffix: " Node.js y NestJS.",
-      description: "Desarrollo productos web accesibles y listos para producción con flujos de desarrollo asistidos por agentes.",
+      work: "Ver experiencia",
       contactCta: "Contactarme",
+      description:
+        "Creo interfaces accesibles con React, TypeScript y Next.js. Desarrollo servicios con Node.js y NestJS e integro agentes de IA en mi trabajo.",
+      location: "San Juan, Argentina",
     },
     about: {
       title: "Sobre mí",
       description: [
-        "Frontend Developer con más de 3 años de experiencia en Santander Tecnología Argentina, desarrollando funcionalidades críticas para productos bancarios y de inversión con React y TypeScript.",
-        "Tengo experiencia en sistemas transaccionales de alto volumen, desarrollo BFF con Node.js y NestJS, y resolución de incidentes en producción.",
-        "Integro flujos de trabajo asistidos por agentes con GitHub Copilot, Windsurf, Devin, Claude Code y Codex en mi ciclo diario de desarrollo.",
+        "Soy Software Engineer de San Juan, Argentina. Me especializo en frontend y me interesa que los productos sigan siendo accesibles y fáciles de mantener a medida que crecen.",
+        "Durante más de tres años trabajé en el equipo de Inversiones de Santander Tecnología Argentina. Desarrollé flujos transaccionales para web y móvil, desde los diseños en Figma hasta el despliegue, el monitoreo y la resolución de incidentes en producción.",
       ],
       highlights: [
-        { title: "Más de 3 años", description: "productos en producción" },
-        { title: "Flujos de trabajo con agentes", description: "Copilot · Windsurf · Devin · Claude Code · Codex" },
-        { title: "React / TS", description: "arquitectura frontend" },
-        { title: "BFF", description: "Node.js y NestJS" },
+        {
+          title: "Arquitectura y desarrollo",
+          description:
+            "Diseño componentes reutilizables y microfrontends con React, TypeScript y Next.js. Con Node.js y NestJS desarrollo la capa de servicios que adapta los datos a cada interfaz (BFF).",
+        },
+        {
+          title: "Accesibilidad y calidad",
+          description:
+            "Aplico las pautas WCAG y recorro los flujos con el lector de pantalla NVDA. Automatizo pruebas unitarias, de integración y de extremo a extremo con Jest, Vitest, React Testing Library y Playwright.",
+        },
       ],
+      agents: {
+        title: "Desarrollo con agentes de IA",
+        workflow:
+          "Trabajo con Claude Code, OpenAI Codex, OpenCode, GitHub Copilot y Devin. Antes de escribir código, investigo alternativas técnicas, convierto los requisitos en especificaciones y preparo un plan. Coordino agentes y subagentes para tareas concretas, como analizar un fallo o proponer casos de prueba.",
+        context:
+          "Defino instrucciones para cada proyecto, uso skills para guiar tareas especializadas y conecto los agentes con herramientas y fuentes de contexto mediante MCP.",
+        example:
+          "En Callejón de noche usé OpenCode para definir la arquitectura inicial y Codex para investigar e implementar funcionalidades. Configuré GitHub Actions para ejecutar el linter, verificar los tipos y correr las pruebas. Con Playwright compruebo en tres navegadores que la música siga sonando al abrir un diálogo y se detenga al pasar al modo lectura. Si algo falla, investigo la causa, corrijo el código y vuelvo a probar el recorrido.",
+        link: "Ver Callejón de noche",
+      },
     },
     experience: {
       title: "Experiencia",
       items: {
-        1: {
+        "1": {
           position: "Software Engineer",
           startDate: "SEP 2023",
           endDate: "JUN 2026",
           highlights: [
-            "Desarrollé desde cero la nueva experiencia transaccional de compra y venta de Dólar MEP para la app móvil de Santander, trabajando con UX/UI y siendo responsable del Frontend, BFF, puesta en producción y monitoreo.",
-            "Implementé la funcionalidad External Accounts para el flujo mobile de Dólar MEP, desarrollando Frontend y BFF y permitiendo realizar compras mediante cuentas vinculadas de otros bancos y fintechs. Soporta miles de operaciones diarias.",
-            "Fui responsable del desarrollo end-to-end de las nuevas experiencias de Mercados y Licitaciones para Home Banking, desde Figma hasta producción; permitiendo consultar activos del mercado con sus cotizaciones y variación diaria y operar licitaciones, reemplazando funcionalidades legacy del monolito por microfrontends y microservicios escalables.",
-            "Desarrollé la funcionalidad de Eventos Corporativos Voluntarios en Frontend y BFF, permitiendo a los clientes canjear activos de su tenencia por alternativas de inversión disponibles.",
-            "Resolví incidencias productivas en funcionalidades de inversiones, coordinando con equipos de negocio y utilizando Kibana y OpenShift para analizar logs, identificar causas raíz y validar soluciones.",
+            "Desarrollé desde cero la compra y venta de Dólar MEP en la app de Santander. Trabajé con el equipo de diseño y me encargué del frontend, el BFF, el despliegue y el monitoreo.",
+            "Implementé Cuentas Externas para que los clientes pudieran comprar Dólar MEP con fondos de otros bancos y fintechs. El flujo procesa miles de operaciones diarias.",
+            "Reemplacé los flujos de Mercados y Licitaciones del monolito por microfrontends y microservicios. Los clientes pueden consultar cotizaciones, ver la variación diaria y operar licitaciones en el mismo recorrido.",
+            "Desarrollé el frontend y el BFF de Eventos Corporativos Voluntarios para que los clientes pudieran canjear activos de su cartera por otras inversiones.",
+            "Investigué incidentes en producción con Kibana y OpenShift. Analicé registros, identifiqué las causas y validé las correcciones con los equipos de negocio.",
           ],
         },
-        2: {
+        "2": {
           position: "Software Engineer",
           startDate: "MAR 2023",
           endDate: "SEP 2023",
           highlights: [
-            "Refactoricé por completo la interfaz de compra y venta de Dólar MEP para Home Banking Web, reemplazando código legacy por componentes escalables en React y desarrollando una experiencia completamente responsive.",
-            "Implementé mejoras de accesibilidad en los flujos transaccionales de Dólar MEP para Web y app móvil, así como en la experiencia mobile de tenencias y mercado, aplicando buenas prácticas WCAG y validando la accesibilidad mediante NVDA.",
-            "Realicé un refactor completo de UI/UX de la experiencia mobile de tenencias y mercado, permitiendo a los clientes consultar sus tenencias, explorar activos del mercado y realizar operaciones de compra y venta, además de resolver errores funcionales y realizar seguimiento de incidencias productivas.",
+            "Reemplacé la interfaz de compra y venta de Dólar MEP en Home Banking por componentes reutilizables de React que se adaptan al tamaño de pantalla.",
+            "Mejoré la accesibilidad de Dólar MEP en web y móvil y de las pantallas de tenencias y mercado de la app. Apliqué las pautas WCAG y validé los recorridos con NVDA.",
+            "Rediseñé la experiencia móvil de inversiones para que los clientes pudieran revisar sus tenencias, explorar el mercado y operar. También corregí errores y monitoreé incidentes en producción.",
           ],
         },
-        3: {
-          position: "Frontend Developer Intern",
+        "3": {
+          position: "Frontend Developer",
           startDate: "AGO 2022",
           endDate: "OCT 2022",
           highlights: [
-            "Refactoricé interfaces de login y autenticación utilizando React, mejorando la estructura de componentes, validaciones y mantenibilidad en proyectos web para clientes.",
-            "Desarrollé y optimicé interfaces responsive y componentes para landing pages, aplicando patrones reutilizables de CSS y buenas prácticas de React en proyectos reales de consultoría.",
+            "Refactoricé en React las pantallas de acceso y autenticación para simplificar los componentes y mejorar la validación de formularios.",
+            "Creé páginas de presentación e interfaces adaptables para clientes de la consultora con componentes de React y estilos reutilizables.",
           ],
         },
       },
+      more: "Ver más logros",
     },
     projects: {
       title: "Proyectos",
       githubLabel: "GitHub",
       deployLabel: "Ver proyecto",
       items: {
-        2: { title: "Videoclub App", description: "Aplicación de películas inspirada en Netflix. Consume la API de TMDB y fue construida con Vite, React.js, JavaScript, Tailwind CSS y Firebase." },
-        3: { title: "Search Images App", description: "Aplicación para buscar imágenes y fotografías mediante la API de Pixabay. Construida con React, JavaScript y Tailwind." },
-        4: { title: "The Weather App", description: "Aplicación del clima construida con React, JavaScript, Tailwind, React Hooks y Luxon.js. Usa APIs de OpenWeather para los datos y Unsplash para las imágenes de fondo." },
-        5: { title: "The New York Times Books App", description: "Aplicación para consultar listas de libros más vendidos de The New York Times por categoría. Construida con React, JavaScript y Tailwind." },
-        6: { title: "Poetry Quotes App", description: "Aplicación que muestra una frase de poesía aleatoria al seleccionar el botón. Construida con React, JavaScript, Tailwind, React Icons y Framer Motion." },
+        "1": {
+          title: "Callejón de noche",
+          description:
+            "Recorré un callejón de Tokio con mi gata Paris o elegí el modo lectura para explorar el mismo portfolio sin animaciones.",
+        },
+        "2": {
+          title: "Videoclub App",
+          description:
+            "Explorá un catálogo de películas con datos de TMDB y una interfaz inspirada en las plataformas de streaming.",
+        },
+        "3": {
+          title: "Search Images App",
+          description:
+            "Buscá fotografías en Pixabay y recorré los resultados con desplazamiento infinito.",
+        },
+        "4": {
+          title: "The Weather App",
+          description:
+            "Consultá el clima con datos de OpenWeather y fotos de Unsplash que acompañan cada búsqueda.",
+        },
+        "5": {
+          title: "The New York Times Books App",
+          description: "Descubrí los libros más vendidos de The New York Times por categoría.",
+        },
+        "6": {
+          title: "Poetry Quotes App",
+          description:
+            "Descubrí una cita de poesía al azar en cada clic, con transiciones animadas.",
+        },
       },
     },
-    contact: { title: "Contacto", email: "Email", linkedin: "LinkedIn" },
-    footer: { role: "Frontend Developer" },
-    music: { play: "Reproducir música de fondo", pause: "Pausar música de fondo", error: "No se pudo reproducir la música." },
+    contact: {
+      title: "Contacto",
+      email: "Email",
+      linkedin: "LinkedIn",
+      copy: "Copiar email",
+      copied: "Email copiado",
+      failed: "Seleccioná el email y copialo manualmente.",
+      heading: "Trabajemos juntos",
+      intro:
+        "Estoy abierto a oportunidades remotas como Software Engineer. Si estás formando un equipo o querés conversar sobre un proyecto, me encantaría conocerte.",
+      write: "Escribime",
+      connect: "Ver perfil",
+      code: "Ver repositorios",
+      github: "GitHub",
+    },
+    music: {
+      play: "Reproducir música de fondo",
+      pause: "Pausar música de fondo",
+      error: "No se pudo reproducir la música.",
+    },
+    role: "Software Engineer",
   },
 };
