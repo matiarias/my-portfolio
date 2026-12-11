@@ -1,69 +1,62 @@
-import { motion } from "framer-motion";
-
+import { BsChevronDown } from "react-icons/bs";
 import TitleSections from "@/components/TitleSections";
 import { workExperience } from "@/data/experienceData";
-
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { usePortfolioContent } from "@/hooks/usePortfolioContent";
-
-import type { WorkExperience } from "@/types";
-
-const orderedWorkExperience: WorkExperience[] = workExperience;
-
-const Experience = () => {
-  const { ref, controls, initial } = useScrollAnimation();
-  const content = usePortfolioContent();
-
+const companies = Array.from(new Set(workExperience.map((job) => job.company)));
+export default function Experience() {
+  const { experience } = usePortfolioContent();
   return (
-    <motion.section id="experience" ref={ref} initial={initial} animate={controls} className="section-shell">
-      <TitleSections title={content.experience.title} />
-
-      <div className="mt-10">
-
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {orderedWorkExperience.map((work) => {
-            const localizedWork = content.experience.items[work.id];
-
-            return (
-              <div
-                key={work.id}
-                className="flex flex-col gap-5 border border-violet-300/20 bg-cosmic-surface p-7 md:p-9"
-              >
-                <h3 className="text-2xl font-bold text-cosmic-signal-300">
-                  {work.company}
-                </h3>
-
-                <h4 className="text-xl font-medium text-cosmic-cyan-300">
-                  {localizedWork.position}
-                </h4>
-
-                <p className="text-sm uppercase tracking-widest text-slate-400">
-                  <span>{localizedWork.startDate}</span> - <span>{localizedWork.endDate}</span>
-                </p>
-
-                <ul className="list-disc space-y-2 pl-5 text-slate-300 marker:text-cosmic-cyan-300">
-                  {localizedWork.highlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
-
-                <ul className="flex flex-wrap gap-2">
-                  {work.skills.map((skill) => (
-                    <li
-                      key={skill.id}
-                      className="border border-violet-300/25 px-3 py-1 text-sm text-slate-300"
-                    >
-                      {skill.skillJob}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
-        </div>
+    <section className="section-shell" id="experience">
+      <TitleSections title={experience.title} />
+      <div className="space-y-6">
+        {companies.map((company) => (
+          <article className="panel p-6 md:p-9" key={company}>
+            <h3 className="text-2xl md:text-3xl">{company}</h3>
+            {workExperience
+              .filter((job) => job.company === company)
+              .map((job) => {
+                const { position, startDate, endDate, highlights } = experience.items[job.id];
+                const visible = 2;
+                return (
+                  <div
+                    key={job.id}
+                    className="mt-6 grid gap-4 border-t border-lake-muted/15 pt-6 md:grid-cols-[1fr_2.5fr]"
+                  >
+                    <div>
+                      <h4 className="subtitle">{position}</h4>
+                      <p className="text-sm tracking-wider text-lake-muted">
+                        {startDate} – {endDate}
+                      </p>
+                    </div>
+                    <div>
+                      <ul className="copy list-disc pl-5 space-y-3 marker:text-lake-mist">
+                        {highlights.slice(0, visible).map((h) => (
+                          <li key={h}>{h}</li>
+                        ))}
+                      </ul>
+                      {highlights.length > visible && (
+                        <details className="mt-2">
+                          <summary className="cursor-pointer w-fit py-3 font-bold text-lake-peach">
+                            {experience.more} ({highlights.length - visible}){" "}
+                            <BsChevronDown aria-hidden />
+                          </summary>
+                          <ul className="copy list-disc pl-5 space-y-3">
+                            {highlights.slice(visible).map((h) => (
+                              <li key={h}>{h}</li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
+                      <p className="mt-4 text-lake-muted text-sm leading-6">
+                        {job.skills.map((s) => s.skillJob).join(" · ")}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+          </article>
+        ))}
       </div>
-    </motion.section>
+    </section>
   );
-};
-
-export default Experience;
+}

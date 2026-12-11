@@ -1,74 +1,79 @@
-# Matias Arias — Portfolio
+# Matias Arias · Software Engineer
 
-Personal bilingual portfolio for a Frontend Engineer specializing in React, TypeScript, Node.js and NestJS. It is a content-led, single-page experience built around a cosmic editorial visual system.
+[Explore in English](https://matiasarias.vercel.app/) · [Ver en español](https://matiasarias.vercel.app/es) · [Projects](https://matiasarias.vercel.app/#projects) · [Contact](https://matiasarias.vercel.app/#contact)
 
-**Live site:** [matiasarias.vercel.app](https://matiasarias.vercel.app/)
+I build accessible interfaces with React, TypeScript and Next.js, and services with Node.js and NestJS. This bilingual portfolio opens on an illustrated evening at Punta Negra, San Juan, Argentina.
 
-## Sections
+![Desktop homepage with the mountains at dusk, music playing and a lit cabin reflected in the lake](docs/screenshots/desktop.jpg)
 
-- **Home:** professional positioning, social links and an optional music control.
-- **About:** professional profile, engineering highlights and agentic-development tools.
-- **Experience:** verified roles, responsibilities and technology tags.
-- **Projects:** selected work with GitHub and deployment links.
-- **Contact:** direct email CTA and LinkedIn link.
+**Try the music control.** The cabin window lights up when playback starts. Pause the track and the reflection fades. Audio is optional and starts only after a user gesture.
 
-## Stack
+## On mobile
 
-- Next.js 16 (Pages Router), React 19 and TypeScript 5
-- Tailwind CSS 3, Framer Motion and `react-intersection-observer`
-- `@tsparticles/react` and `react-icons`
-- ESLint 9 with `eslint-config-next` 16
+| Home                                                               | Navigation                                                                                   | Projects                                                                                               |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| ![Spanish homepage with music paused](docs/screenshots/mobile.jpg) | ![Open mobile menu with section links and social profiles](docs/screenshots/mobile-menu.jpg) | ![Single-column project gallery starting with Callejón de noche](docs/screenshots/mobile-projects.jpg) |
 
-## Local development
+Switch between English and Spanish without losing the section link. The mobile menu locks background scrolling and supports touch, keyboard navigation and Escape. Reduced motion disables parallax and animated transitions. The main content is available without JavaScript.
 
-Node.js 24 or newer is required.
+## Explore the work
+
+- [About](https://matiasarias.vercel.app/#about) covers frontend architecture, accessibility, testing and how I work with AI agents.
+- [Experience](https://matiasarias.vercel.app/#experience) groups roles by company. Expand each period to see more achievements.
+- [Projects](https://matiasarias.vercel.app/#projects) includes six demos with source links, starting with [Callejón de noche](https://github.com/matiarias/portfolio-experimental).
+- [Contact](https://matiasarias.vercel.app/#contact) offers direct email, a copy button with accessible feedback, LinkedIn and GitHub.
+
+<details>
+<summary>More screenshots · About, experience, projects and contact</summary>
+
+![Architecture, accessibility and working with AI agents](docs/screenshots/desktop-about.jpg)
+![Expandable roles grouped by employer](docs/screenshots/desktop-experience.jpg)
+![Desktop project gallery with links to demos and code](docs/screenshots/desktop-projects.jpg)
+![Desktop contact cards](docs/screenshots/desktop-contact.jpg)
+
+[View the mobile contact cards](docs/screenshots/mobile-contact.jpg)
+
+</details>
+
+## Run locally
+
+Use Node.js 24 and npm. From the repository root, run
 
 ```bash
-npm install
+npm ci
 npm run dev
+```
+
+Open [English](http://localhost:3000/) or [Spanish](http://localhost:3000/es). The site uses Next.js 16 Pages Router, React 19, TypeScript, Tailwind CSS 3, Framer Motion and locally hosted Sora and Lato fonts.
+
+## Find your way around
+
+| Change                                       | Where to look                                                                      |
+| -------------------------------------------- | ---------------------------------------------------------------------------------- |
+| English and Spanish copy, navigation and SEO | [Portfolio content](data/portfolioContent.ts) and [page metadata](pages/index.tsx) |
+| Projects, jobs and contact links             | [Shared data](data/)                                                               |
+| Sections and the cabin lighting              | [Components](components/) and [landscape SVG](components/Landscape.tsx)            |
+| Punta Negra colors, motion and layout        | [Tailwind tokens](tailwind.config.ts) and [global styles](styles/globals.css)      |
+| Keyboard, audio and responsive behavior      | [Component tests](test/) and [browser tests](e2e/)                                 |
+
+The two WebP sizes use the same 2:1 framing so the SVG lights line up with the cabin. Refresh the English and Spanish social cards and the [repository screenshots](docs/screenshots/) when the design changes.
+
+## Verify changes
+
+```bash
+npm run format:check
 npm run lint
-npx tsc --noEmit
+npm run typecheck
+npm test
 npm run build
+npx playwright install chromium firefox webkit
+npm run test:e2e
 ```
 
-The dev server runs on `http://localhost:3000`. `npm run build` requires access to Google Fonts when Lato is not already cached, because it is loaded through `next/font/google`.
+Playwright runs against the production build on port 3100. Set `PLAYWRIGHT_BASE_URL` to test a preview. Use `npm run test:watch` during development and `npm run format` to apply Prettier.
 
-## Languages and SEO
+Husky formats staged files on commit and checks project formatting before push. [GitHub Actions](.github/workflows/ci.yml) runs the checks on pushes and pull requests. A separate lockfile audit includes development dependencies and blocks high or critical findings.
 
-- English is the default language at `/`; Spanish is available at `/es`.
-- The `EN | ES` navbar control changes the route while preserving the current section.
-- Localized copy and metadata live in `data/portfolioContent.ts`; shared project assets, links and technology data remain in `data/`.
-- The application uses the Pages Router's native i18n routing. No global client state library is required for language selection.
+Review [README.md](README.md) and [AGENTS.md](AGENTS.md) before every commit and push. Update them as needed. Complete the [pull request template](.github/pull_request_template.md) with evidence, documentation and desktop and mobile screenshots for visual changes.
 
-## Design and accessibility
-
-- Tailwind is the sole styling system. The global design tokens live in `styles/globals.css`.
-- The palette combines deep violet surfaces, cyan technical accents and yellow emphasis.
-- Section spacing is intentionally compact (`py-10`, `md:py-14`) to avoid stacked whitespace.
-- The mobile navigation uses an Obsidian glass drawer. It locks document scrolling while open, keeps the drawer independently scrollable and supports Escape, overlay and close-button dismissal.
-- Focus-visible states and reduced-motion support are required for interactive UI.
-- There is no loading screen, About profile image or decorative navbar mark.
-
-## Project structure
-
-```text
-pages/                 Next.js Pages Router entry points
-components/            Page sections
-data/                  Typed static portfolio data
-hooks/                 Shared hooks, including localized content access
-types/                 Shared TypeScript interfaces
-styles/                Tailwind global styles
-.agents/skills/frontend-design Local UI-design guidance and Apache-2.0 license
-```
-
-Imports use the `@/` alias configured in `tsconfig.json`.
-
-## Design skill
-
-`.agents/skills/frontend-design/` contains the frontend-design skill used for the Cosmic Editorial refactor. It is kept with its Apache-2.0 license so future UI work follows the same intentional, accessible and content-led direction.
-
-## Contact
-
-- [LinkedIn](https://www.linkedin.com/in/matiasarias27)
-- [GitHub](https://github.com/matiarias)
-- [Email](mailto:maticarlosarias@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/matiasarias27) · [GitHub](https://github.com/matiarias) · [Email](mailto:maticarlosarias@gmail.com)

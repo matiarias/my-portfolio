@@ -2,42 +2,498 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-lake-ink text-lake-ivory;
+    font-family: Lato, sans-serif;
+  }
+  h1,
+  h2,
+  h3,
+  .role {
+    font-family: "Sora Variable", sans-serif;
+    letter-spacing: -0.045em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid theme(colors.lake.mist);
+    outline-offset: 4px;
+  }
+  a,
+  button,
+  summary {
+    touch-action: manipulation;
+  }
+  ::selection {
+    @apply bg-lake-peach text-lake-ink;
+  }
 }
-
-body { @apply bg-cosmic-space text-cosmic-text; }
-
 @layer components {
-  .section-shell { @apply w-full max-w-6xl mx-auto px-6 py-10 md:px-10 md:py-14; }
-  .eyebrow { @apply text-xs font-bold uppercase tracking-[.22em] text-cosmic-cyan-400; }
-  .section-heading { @apply mb-8 md:mb-10; }
-  .section-heading h2 { @apply text-4xl font-bold tracking-tight text-slate-100 md:text-6xl; }
-  .section-heading div { @apply mt-5 h-px w-full bg-gradient-to-r from-cosmic-signal-400 via-violet-500/60 to-transparent; }
-  .editorial-copy { @apply max-w-5xl; }
-  .lede { @apply text-2xl font-light leading-relaxed text-slate-200 md:text-4xl; }
-  .signal-grid { @apply mt-12 grid grid-cols-2 gap-px overflow-hidden border border-violet-400/30 bg-violet-400/30 md:grid-cols-4; }
-  .signal-grid li { @apply bg-cosmic-surface p-5; }
-  .signal-grid strong { @apply block text-lg text-cosmic-signal-300; }
-  .signal-grid span { @apply mt-1 block text-sm text-slate-400; }
-  .panel { @apply border border-violet-300/20 bg-violet-950/30 backdrop-blur-sm; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-}
-
-@layer utilities {
+  .about-grid {
+    @apply grid gap-6 lg:grid-cols-2 lg:gap-14;
+  }
+  .contact-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    @apply flex flex-col p-6 pb-14;
+    transition:
+      transform 0.24s ease-out,
+      border-color 0.22s,
+      background-color 0.22s;
+  }
+  .ridge {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: 76px;
+    z-index: -1;
+    pointer-events: none;
+    @apply text-lake-mist;
+    opacity: 0.48;
+    transition:
+      opacity 0.25s,
+      transform 0.25s;
+  }
+  .contact-card:first-child .ridge {
+    @apply text-lake-peach;
+  }
+  .channel {
+    @apply flex items-center gap-3 text-xl font-bold;
+    font-family: "Sora Variable", sans-serif;
+    letter-spacing: -0.035em;
+  }
+  .channel svg {
+    @apply text-lake-mist text-2xl;
+  }
+  .address {
+    @apply block text-lake-muted mt-3 mb-5 text-base;
+    overflow-wrap: anywhere;
+  }
+  .contact-actions {
+    @apply flex items-center justify-between gap-x-2 flex-wrap mt-auto text-lake-peach;
+  }
+  .contact-actions button {
+    @apply text-sm text-lake-ivory gap-1.5;
+  }
+  .copy-status {
+    position: absolute;
+    bottom: 12px;
+    left: 1.5rem;
+    right: 1.5rem;
+    @apply text-sm text-lake-ivory leading-4;
+  }
+  .contact-card:has(.copy-status:not(:empty)) .ridge {
+    opacity: 0.08;
+  }
+  .contact-card:is(:focus-visible, :focus-within) {
+    @apply border-lake-peach;
+  }
+  .contact-card:focus-within .ridge {
+    opacity: 0.85;
+  }
+  .contact-actions .action:hover {
+    @apply text-lake-ivory underline underline-offset-4;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .contact-card:hover {
+      @apply border-lake-peach/80 bg-lake-mist/10;
+      transform: translateY(-4px);
+    }
+    .contact-card:hover .ridge {
+      opacity: 0.85;
+      transform: translateY(-3px) scale(1.08);
+    }
+    a.contact-card:hover .action svg {
+      transform: translate(2px, -2px);
+    }
+  }
+  a.contact-card:active {
+    transform: scale(0.99);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #about.in-view > .about-grid > div {
+      animation: enter 0.38s ease-out backwards;
+    }
+    #about.in-view > .about-grid > div + div {
+      animation-delay: 0.085s;
+    }
+  }
+  .section-shell {
+    @apply w-full max-w-6xl mx-auto px-6 py-10 md:px-10 md:py-14;
+  }
+  .section-heading {
+    @apply mb-8 md:mb-10 flex items-center gap-6;
+  }
+  .section-heading h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+  .section-heading div {
+    @apply h-px flex-1 bg-lake-muted/20;
+  }
+  .panel {
+    @apply border border-lake-muted/20 bg-lake-surface rounded-[20px];
+  }
+  .skip {
+    @apply fixed top-2 left-2 z-[200] bg-lake-ink p-3 -translate-y-[150%] focus:translate-y-0;
+  }
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding-top: 4rem;
+  }
+  .panorama {
+    position: absolute;
+    inset: 4rem 0 0;
+    z-index: -1;
+    container-type: size;
+    transform: translateY(var(--depth, 0px));
+    pointer-events: none;
+  }
+  .scene {
+    position: absolute;
+    width: max(100cqw, 200cqh);
+    aspect-ratio: 2;
+    left: 84%;
+    top: 50%;
+    transform: translate(-84%, -50%);
+    background: url("/assets/andes.webp") center/cover no-repeat;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(to top, theme(colors.lake.ink), transparent 14%),
+      linear-gradient(
+        90deg,
+        theme(colors.lake.ink / 94%),
+        theme(colors.lake.ink / 78%) 44%,
+        transparent 69%
+      ),
+      linear-gradient(to bottom, theme(colors.lake.ink) 4rem, transparent 17%);
+  }
+  .cabin-light {
+    width: 100%;
+    opacity: 0;
+    transition: opacity 1.25s ease-in-out;
+  }
+  .scene[data-playing="true"] .cabin-light {
+    opacity: 1;
+  }
+  .place {
+    @apply text-sm tracking-[.15em] uppercase font-bold flex items-center gap-3 text-lake-muted;
+  }
+  .place::before {
+    content: "";
+    width: 2rem;
+    height: 2px;
+    @apply bg-lake-peach;
+  }
+  .hero h1 {
+    margin: 1.15rem 0 0.4rem;
+    font-size: clamp(3rem, 7.1vw, 6.5rem);
+    line-height: 1.07;
+    letter-spacing: -0.065em;
+  }
+  .role {
+    font-size: clamp(1.55rem, 3vw, 2.7rem);
+    @apply text-lake-mist;
+  }
+  .intro {
+    font-size: clamp(1.08rem, 1.55vw, 1.28rem);
+    max-width: min(43vw, 32rem);
+    margin-top: 1.25rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  .cta,
+  .action,
+  .social,
+  .music-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 44px;
+    transition:
+      color 0.2s,
+      background-color 0.2s,
+      transform 0.18s,
+      border-color 0.2s;
+    font-weight: 700;
+  }
+  .cta {
+    @apply bg-lake-peach text-lake-ink rounded-full px-6 py-3 hover:bg-lake-ivory;
+  }
+  .social,
+  .music-control {
+    @apply text-xl w-11 rounded-full border border-lake-muted/40;
+  }
+  .music-control {
+    @apply gap-2 w-auto px-4 bg-lake-ink/60;
+  }
+  .meter {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+    height: 18px;
+  }
+  .meter i {
+    height: 14px;
+    width: 2px;
+    background: currentColor;
+    transform: scaleY(0.45);
+  }
+  .meter i:nth-child(2) {
+    transform: scaleY(1);
+    animation-delay: -0.24s;
+  }
+  .meter i:nth-child(3) {
+    transform: scaleY(0.68);
+    animation-delay: -0.46s;
+  }
+  .meter i:nth-child(4) {
+    animation-delay: -0.15s;
+  }
+  .music-control[aria-pressed="true"] {
+    @apply text-lake-peach border-lake-peach;
+  }
+  .music-control[aria-pressed="true"] i {
+    animation-name: level;
+    animation-duration: 0.57s;
+    animation-direction: alternate;
+    animation-iteration-count: 8;
+  }
+  .action:hover,
+  .social:hover,
+  .music-control:hover,
+  summary:hover {
+    @apply text-lake-mist;
+  }
+  .copy {
+    @apply text-lg leading-relaxed text-lake-muted;
+  }
+  .subtitle {
+    @apply text-xl text-lake-mist font-bold mb-2;
+  }
   .nav-items {
-    @apply relative;
+    @apply inline-flex items-center min-h-11 relative;
   }
-
   .nav-items::after {
-    @apply absolute content-[""] h-[3px] w-0 left-0 -bottom-[5px] bg-cosmic-signal-400 rounded-lg duration-300;
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    @apply bg-lake-peach;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.22s;
+  }
+  .nav-items:hover::after,
+  .nav-items[aria-current]::after {
+    transform: scaleX(1);
+  }
+  summary {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    min-height: 44px;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary svg,
+  footer .action span,
+  .action svg {
+    transition: transform 0.2s;
+  }
+  details[open] summary svg {
+    transform: rotate(180deg);
+  }
+  details[open] ul {
+    animation: enter 0.23s ease-out;
+  }
+  .project {
+    transition: border-color 0.2s;
+    scroll-margin-top: 1rem;
+  }
+  .project-preview {
+    border-radius: 19px 19px 0 0;
+  }
+  .project-preview img {
+    transition: transform 0.42s ease-out;
+  }
+  .project:focus-within {
+    @apply border-lake-mist;
+  }
+  .project:focus-within img {
+    transform: scale(1.025);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .project:hover {
+      @apply border-lake-mist/70;
+    }
+    .project:hover img {
+      transform: scale(1.025);
+    }
+    .cta:hover,
+    .social:hover,
+    footer .action:hover span {
+      transform: translateY(-3px);
+    }
+    .action:hover svg:last-child {
+      transform: translate(2px, -2px);
+    }
+  }
+  :is(button, .cta, .action, .social):active {
+    transform: scale(0.97);
+  }
+  @media (min-width: 901px) and (min-aspect-ratio: 2/1) {
+    .hero {
+      min-height: calc(4rem + 46vw);
+    }
+  }
+  @media (max-width: 900px) {
+    .hero {
+      align-items: start;
+      min-height: auto;
+      padding-bottom: clamp(15rem, 40svh, 29rem);
+    }
+    .hero .section-shell {
+      padding-bottom: 0;
+    }
+    .intro {
+      max-width: 32rem;
+    }
+    .panorama {
+      top: auto;
+      height: clamp(18rem, 48svh, 33rem);
+      overflow: hidden;
+      mask-image: linear-gradient(transparent, #000 26%);
+    }
+    .scene {
+      background-image: url("/assets/andes-small.webp");
+      left: 90%;
+      transform: translate(-90%, -50%);
+    }
+    .hero::before {
+      background: linear-gradient(to top, theme(colors.lake.ink), transparent 9%);
+    }
   }
 
-  .nav-items:hover::after {
-    @apply w-full;
+  @media (max-width: 440px) {
+    .hero-copy.section-shell {
+      padding-top: 1.65rem;
+    }
+    .hero h1 {
+      margin-top: 0.8rem;
+    }
+    .hero .intro {
+      margin-top: 0.9rem;
+    }
+    .hero .hero-copy > div {
+      margin-top: 1.25rem;
+      column-gap: 1rem;
+    }
+    .hero .cta {
+      padding-inline: 1rem;
+    }
+  }
+  @media (max-width: 360px) {
+    .hero h1 {
+      font-size: 12vw;
+    }
+    .hero .hero-copy > div {
+      font-size: 0.875rem;
+      column-gap: 0.75rem;
+    }
+    .hero .cta {
+      padding-inline: 0.7rem;
+    }
+    .hero .intro {
+      font-size: 1rem;
+    }
+  }
+  @media (max-width: 900px) and (max-height: 740px) {
+    .hero .intro {
+      font-size: 1rem;
+    }
+    .hero .hero-copy > div {
+      margin-top: 1rem;
+    }
+    .hero .panorama {
+      height: clamp(17rem, 44svh, 21rem);
+    }
+    .hero {
+      padding-bottom: clamp(13rem, 34svh, 16rem);
+    }
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes level {
+  from {
+    transform: scaleY(0.2);
+  }
+  to {
+    transform: scaleY(1.1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy .place,
+  .hero-copy .role,
+  .hero-copy > div {
+    animation: enter 0.36s ease-out backwards;
+  }
+  .hero-copy .role {
+    animation-delay: 0.07s;
+  }
+  .hero-copy > div {
+    animation-delay: 0.12s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .contact-card,
+  .contact-card .ridge,
+  .panorama,
+  .project img,
+  .action svg,
+  .cta,
+  .social,
+  button,
+  footer .action span {
+    transform: none !important;
   }
 }

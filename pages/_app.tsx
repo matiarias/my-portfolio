@@ -1,19 +1,8 @@
 import "@/styles/globals.css";
-import { MotionConfig } from "framer-motion";
-import { Lato } from "next/font/google";
+import "@fontsource-variable/sora/index.css";
+import "@fontsource/lato/latin-400.css";
+import "@fontsource/lato/latin-700.css";
 import type { AppProps } from "next/app";
-
-const customFont = Lato({
-  subsets: ["latin"],
-  weight: ["300", "400", "700"],
-});
-
 export default function App({ Component, pageProps }: AppProps) {
-  return (
-    <main className={customFont.className}>
-      <MotionConfig reducedMotion="user">
-        <Component {...pageProps} />
-      </MotionConfig>
-    </main>
-  );
+  return <Component {...pageProps} />;
 }

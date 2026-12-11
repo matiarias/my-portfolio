@@ -1,0 +1,97 @@
+import { test, expect } from "@playwright/test";
+test("locale and project anchors", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/es#projects");
+  await expect(page.locator("#projects article")).toHaveCount(6);
+  await page.getByRole("button", { name: "EN", exact: true }).click();
+  await expect(page).toHaveURL(/\/#projects$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  expect(errors).toEqual([]);
+});
+test("mobile keyboard and scroll lock", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.goto("/");
+  const menu = page.getByRole("button", { name: "Open navigation menu" });
+  await menu.click();
+  await expect(page.locator("body")).toHaveCSS("position", "fixed");
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await menu.click();
+  await page.getByRole("dialog").getByText("Experience").click();
+  await expect(page).toHaveURL(/#experience$/);
+  await expect(page.locator("#experience h2")).toBeInViewport();
+});
+test("optional music", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Play background music" }).click();
+  const lamp = page.locator(".cabin-light");
+  await expect(lamp).toHaveCSS("opacity", "1");
+  await page.getByRole("button", { name: "Pause background music" }).click();
+  await expect(lamp).toHaveCSS("opacity", "0");
+  await expect(page.locator("audio")).toHaveJSProperty("paused", true);
+});
+test("responsive layout and reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/es");
+  for (const width of [320, 375, 768, 1024, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+    const light = await page.locator(".cabin-light").boundingBox();
+    expect(light).not.toBeNull();
+    const windowX = light!.x + light!.width * 0.8;
+    expect(windowX).toBeGreaterThan(0);
+    expect(windowX).toBeLessThan(width);
+    await expect(page.locator(".cabin-light")).toHaveCSS("transition-duration", "0s");
+    await expect(page.locator(".panorama")).toHaveCSS("transform", "none");
+  }
+});
+test("semantic content without JS", async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto("/es");
+  await expect(page.getByRole("heading", { name: "Sobre mí" })).toBeVisible();
+  await expect(page.locator("#contact")).toHaveCSS("opacity", "1");
+  await page.close();
+});
+
+test("contact, profile links and social metadata", async ({ page }) => {
+  await page.goto("/es#contact");
+  const contact = page.locator("#contact");
+  await expect(contact.locator(".contact-card")).toHaveCount(3);
+  await expect(contact.getByRole("link", { name: /Escribime/ })).toHaveAttribute(
+    "href",
+    "mailto:maticarlosarias@gmail.com",
+  );
+  await expect(contact.getByRole("link", { name: /LinkedIn/ })).toHaveAttribute(
+    "href",
+    "https://www.linkedin.com/in/matiasarias27",
+  );
+  await expect(contact.getByRole("link", { name: /GitHub/ })).toHaveAttribute(
+    "href",
+    "https://github.com/matiarias",
+  );
+  await expect(page.locator(".hero .role")).toHaveText("Software Engineer");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    /andes-social-es.jpg$/,
+  );
+  await page.getByRole("button", { name: "EN", exact: true }).click();
+  await expect(page).toHaveURL(/\/#contact$/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    /andes-social.jpg$/,
+  );
+  await expect(contact.getByRole("button", { name: "Copy email" })).toBeVisible();
+});
+test("keyboard navigation to the AI project and expandable achievements", async ({ page }) => {
+  await page.goto("/es#about");
+  const project = page.getByRole("link", { name: "Ver Callejón de noche" });
+  await project.press("Enter");
+  await expect(page).toHaveURL(/#project-1$/);
+  await expect(page.locator("#project-1 h3")).toBeInViewport();
+  const toggle = page.locator("#experience summary").first();
+  await toggle.press("Enter");
+  await expect(page.locator("#experience details").first()).toHaveAttribute("open", "");
+});

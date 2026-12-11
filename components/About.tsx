@@ -1,36 +1,68 @@
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { BsArrowDown } from "react-icons/bs";
 import TitleSections from "@/components/TitleSections";
-
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { usePortfolioContent } from "@/hooks/usePortfolioContent";
 
-// Fix #1: Usa el hook centralizado en lugar de duplicar useInView + useAnimation + useEffect
-// Fix #12: Imports estandarizados con alias @/
-const About = () => {
-  const { ref, controls, initial } = useScrollAnimation();
-  const content = usePortfolioContent();
-
+export default function About() {
+  const { about } = usePortfolioContent();
+  const { agents } = about;
+  const section = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = section.current;
+    if (
+      !el ||
+      !window.IntersectionObserver ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        el.classList.add("in-view");
+        observer.disconnect();
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   return (
-    <motion.section id="about" ref={ref} initial={initial} animate={controls} className="section-shell">
-      <TitleSections title={content.about.title} />
-
-      <div className="editorial-copy">
-        <div className="mt-5 space-y-5">
-          {content.about.description.map((paragraph) => (
-            <p key={paragraph} className="lede">{paragraph}</p>
+    <section id="about" ref={section} className="section-shell">
+      <TitleSections title={about.title} />
+      <div className="about-grid">
+        <div className="space-y-5">
+          {about.description.map((p) => (
+            <p
+              className="copy first:text-2xl first:text-lake-ivory md:first:text-[1.65rem] md:first:leading-snug"
+              key={p}
+            >
+              {p}
+            </p>
           ))}
         </div>
-        <ul className="signal-grid">
-          {content.about.highlights.map((highlight) => (
-            <li key={highlight.title}>
-              <strong>{highlight.title}</strong>
-              <span>{highlight.description}</span>
-            </li>
+        <div className="space-y-6">
+          {about.highlights.map((h) => (
+            <div key={h.title}>
+              <h3 className="subtitle">{h.title}</h3>
+              <p className="copy">{h.description}</p>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
-    </motion.section>
+      <div className="mt-9 border-t border-lake-muted/20 pt-8">
+        <h3 className="subtitle">{agents.title}</h3>
+        <div className="about-grid">
+          <div className="space-y-4">
+            <p className="copy">{agents.workflow}</p>
+            <p className="copy">{agents.context}</p>
+          </div>
+          <div>
+            <p className="copy">{agents.example}</p>
+            <a className="action mt-2 text-lake-peach" href="#project-1">
+              {agents.link}
+              <BsArrowDown aria-hidden />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   );
-};
-
-export default About;
+}

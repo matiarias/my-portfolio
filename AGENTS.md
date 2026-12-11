@@ -4,23 +4,23 @@ Guía para agentes y desarrolladores que trabajan en este repositorio.
 
 ## Contexto
 
-Portfolio personal de una sola página de **Matias Arias**, Frontend Engineer. Usa Next.js Pages Router y mantiene estas secciones: Home, About, Experience, Projects y Contact.
+Portfolio personal de una sola página de **Matias Arias**, Software Engineer especializado en frontend. Usa Next.js Pages Router y mantiene estas secciones: Home, About, Experience, Projects y Contact.
 
 **Deploy:** [matiasarias.vercel.app](https://matiasarias.vercel.app/)
 
 ## Stack
 
-| Categoría | Tecnología |
-| --- | --- |
-| Runtime | Node.js 24+ |
-| Framework | Next.js 16, Pages Router |
-| UI | React 19, TypeScript 5 |
-| Estilos | Tailwind CSS 3 |
-| Animación | Framer Motion, `react-intersection-observer` |
-| Partículas | `@tsparticles/react` |
-| Contacto | Email directo y LinkedIn |
-| Iconos | react-icons |
-| Calidad | ESLint 9 + eslint-config-next 16 |
+| Categoría  | Tecnología                         |
+| ---------- | ---------------------------------- |
+| Runtime    | Node.js 24+                        |
+| Framework  | Next.js 16, Pages Router           |
+| UI         | React 19, TypeScript 5             |
+| Estilos    | Tailwind CSS 3                     |
+| Animación  | Framer Motion                      |
+| Tipografía | Sora y Lato locales con Fontsource |
+| Contacto   | Email, LinkedIn y GitHub           |
+| Iconos     | react-icons                        |
+| Calidad    | ESLint 9 + eslint-config-next 16   |
 
 No migrar a App Router salvo pedido explícito. No incorporar librerías de UI nuevas sin necesidad.
 
@@ -46,19 +46,22 @@ styles/globals.css     Tailwind global y componentes visuales comunes
 ## Sistema visual y accesibilidad
 
 - Tailwind es la única librería de estilos. Reutilizar `section-shell`, `panel`, `section-heading` y los tokens de `styles/globals.css`.
-- Dirección: Cosmic Editorial — fondo `#100022`, superficies violeta, cyan técnico y amarillo de énfasis.
+- Punta Negra LOFI. Usar los tokens lake de Tailwind para fondo azul tinta (#101923), superficies pizarra (#1B2836), texto marfil (#F6F1E9) y gris (#BAC6D2), acciones durazno (#FFAF8C) y foco azul bruma (#B6C7FA).
 - Mantener la densidad actual de secciones: `py-10` en mobile y `md:py-14` en desktop. No duplicar márgenes verticales entre secciones sin un motivo de contenido.
 - Los títulos de sección no usan labels decorativos como `Signal / …`.
 - Todo control interactivo debe tener etiqueta accesible, `focus-visible` y soporte para `prefers-reduced-motion`.
 - La navegación móvil usa un drawer Obsidian glass. Cuando está abierto, el documento se bloquea con `body` fijo para evitar scroll de fondo; el drawer usa `100dvh` y es su propia región desplazable. Conservar cierre por overlay, Escape, botón y links internos.
 - La grilla de Experience no debe usar un fondo o borde de contenedor que produzca celdas vacías; cada card posee su propio borde y superficie.
 
+- Conservar el encuadre 2:1 de los WebP y las coordenadas de luz del refugio en el SVG. La luz depende de la reproducción real. Al cambiar la portada, regenerar las tarjetas sociales en ambos idiomas.
+- Mantener independientes los controles de envío y copia de email. Usar enlaces reales para LinkedIn y GitHub.
+
 ## Contenido y metadatos
 
-- Hero: React, TypeScript, Node.js, NestJS y agentic development como propuesta principal. Santander y banking aparecen como evidencia dentro de Experience, no como posicionamiento principal.
+- Hero: Software Engineer, React, TypeScript, Next.js, Node.js, NestJS y agentic development como propuesta principal. Santander y banking aparecen como evidencia dentro de Experience, no como posicionamiento principal.
 - El portfolio usa i18n nativo del Pages Router: inglés en `/` y español en `/es`. Mantener los metadatos, `html[lang]`, canonical y alternates en ambos idiomas.
 - El selector `EN | ES` se ubica en el extremo derecho del navbar y debe preservar la sección hash actual al cambiar idioma.
-- About puede incluir: GitHub Copilot, Windsurf, Devin, Claude Code y Codex. No añadir Cursor sin una fuente actualizada que lo respalde.
+- About puede incluir: GitHub Copilot, OpenCode, Devin, Claude Code y Codex. No añadir Cursor sin una fuente actualizada que lo respalde.
 - Mantener título, description, Open Graph y Twitter de `pages/index.tsx` alineados con el Hero.
 - El email público único es `maticarlosarias@gmail.com`.
 
@@ -67,11 +70,28 @@ styles/globals.css     Tailwind global y componentes visuales comunes
 ```bash
 npm run dev
 npm run lint
-npx tsc --noEmit
+npm run format:check
+npm run typecheck
+npm test
 npm run build
+npm run test:e2e
 ```
 
-`npm run lint` usa la configuración flat en `eslint.config.mjs`; no usar `next lint`. La fuente Lato se carga con `next/font/google`, por lo que un build local necesita acceso a Google Fonts si la caché no está disponible.
+`npm run lint` usa la configuración flat en `eslint.config.mjs`; no usar `next lint`.
+
+## Flujo de trabajo
+
+- Revisar README.md y AGENTS.md antes de cada commit y push. Actualizarlos siempre que cambien comandos, convenciones, arquitectura, interfaz, dependencias relevantes o flujos de uso.
+- Instalar con npm ci. Husky ejecuta lint-staged al confirmar cambios y verifica el formato completo antes del push. Para aplicar Prettier a todo el repositorio usar npm run format.
+- Conservar la portada ilustrada de San Juan sin partículas, con profundidad opcional, música por gesto y movimiento reducido. Mantener contenido semántico del servidor, seis proyectos equivalentes y trayectoria agrupada por empresa.
+- Verificar ambos idiomas, teclado, foco, audio y mobile. Ejecutar Playwright contra el build en 3100 o PLAYWRIGHT_BASE_URL. Mantener su imagen de CI sincronizada con la versión instalada y auditar el lockfile sin aplicar correcciones automáticas.
+
+## Documentación y evidencia de cada PR
+
+- Antes de **cada push**, revisar README.md y AGENTS.md contra el diff completo. Actualizar ambos cuando corresponda, incluidas las capturas que hayan quedado desactualizadas.
+- Usar siempre la [plantilla de PR](.github/pull_request_template.md). Explicar objetivo, cambios, decisiones, documentación afectada, pasos de verificación, resultados y limitaciones. Enlazar la ejecución de CI del commit vigente y mantener la evidencia al día tras cada push.
+- Si cambia la interfaz, insertar capturas reales de escritorio y móvil con texto alternativo, incluyendo los estados e idiomas relevantes. Guardarlas en docs/screenshots y usar enlaces que funcionen en GitHub. Si no hay cambios visuales, indicarlo y adjuntar evidencia técnica equivalente.
+- Verificar enlaces, omitir datos privados y explicar cómo revertir los cambios.
 
 ## Skill de UI
 

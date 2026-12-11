@@ -1,100 +1,75 @@
 import Image from "next/image";
-
-import { motion } from "framer-motion";
-
-import { AiOutlineGithub } from "react-icons/ai";
-import { TbPlanet } from "react-icons/tb";
-
-import { projects } from "@/data/projectsData";
+import { BsGithub, BsArrowUpRight } from "react-icons/bs";
+import { useRouter } from "next/router";
 import TitleSections from "@/components/TitleSections";
-
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { projects } from "@/data/projectsData";
 import { usePortfolioContent } from "@/hooks/usePortfolioContent";
-
-// Fix #1: Usa el hook centralizado en lugar de duplicar useInView + useAnimation + useEffect
-// Fix #12: Imports estandarizados con alias @/
-const Projects = () => {
-  const { ref, controls, initial } = useScrollAnimation();
-  const content = usePortfolioContent();
-
+export default function Projects() {
+  const { projects: copy } = usePortfolioContent();
+  const { locale } = useRouter();
   return (
-    <motion.section id="projects" ref={ref} initial={initial} animate={controls} className="section-shell">
-      <TitleSections title={content.projects.title} />
-
-      <div className="mt-10">
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {projects.map((project) => {
-            const localizedProject = content.projects.items[project.id];
-
-            return (
-              <div
-                key={project.id}
-                className="panel overflow-hidden transition hover:-translate-y-1 hover:border-cosmic-cyan-300/40"
-              >
-              <div className="relative h-[200px] w-full">
+    <section id="projects" className="section-shell">
+      <TitleSections title={copy.title} />
+      <div className="grid md:grid-cols-2 gap-6">
+        {projects.map((project) => {
+          const { title, description } = copy.items[project.id];
+          return (
+            <article
+              id={"project-" + project.id}
+              key={project.id}
+              className="panel project flex flex-col"
+            >
+              <div className="relative aspect-video overflow-hidden project-preview">
                 <Image
-                  className="object-cover object-center"
-                  src={project.image}
-                  alt={localizedProject.title}
                   fill
-                  sizes="(max-width: 768px) 100vw,
-                         (max-width: 1200px) 50vw,
-                         33vw"
+                  className="object-cover object-top"
+                  src={project.image}
+                  alt=""
+                  sizes="(max-width:768px) 100vw, (max-width:1152px) 50vw, 524px"
                 />
+                {project.mobileImage && (
+                  <Image
+                    width={100}
+                    height={200}
+                    className="absolute bottom-0 right-[5%] w-[21%] rounded-t-lg border-2 border-lake-muted/50"
+                    src={project.mobileImage}
+                    alt=""
+                  />
+                )}
               </div>
-
-              <div className="w-full flex flex-col p-6">
-                <div className="flex flex-col justify-center gap-4">
-                  <h4 className="text-xl font-bold text-cosmic-signal-300">
-                    {localizedProject.title}
-                  </h4>
-
-                  <p className="text-sm leading-relaxed text-slate-300">
-                    {localizedProject.description}
-                  </p>
-
-                  <ul className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech) => (
-                      <li
-                        key={tech.id}
-                        className="border border-violet-300/25 px-3 py-1 text-sm text-slate-300"
-                      >
-                        {tech.title}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-2 flex flex-wrap gap-3">
-                    <a
-                      href={project.links.github.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 border border-violet-300/25 px-4 py-2 text-sm font-bold text-slate-100 transition hover:border-cosmic-cyan-300 hover:bg-cosmic-cyan-300/10 hover:text-cosmic-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cosmic-cyan-300"
-                    >
-                      <AiOutlineGithub className="text-lg" aria-hidden="true" />
-                      {content.projects.githubLabel}
-                    </a>
-
-                    <a
-                      href={project.links.deploy.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 border border-cosmic-signal-300 bg-cosmic-signal-300 px-4 py-2 text-sm font-bold text-cosmic-space transition hover:-translate-y-0.5 hover:bg-cosmic-signal-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cosmic-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-cosmic-surface"
-                    >
-                      <TbPlanet className="text-lg" aria-hidden="true" />
-                      {content.projects.deployLabel}
-                    </a>
-                  </div>
+              <div className="p-6 flex flex-1 flex-col">
+                <h3 className="text-2xl">{title}</h3>
+                <p className="mt-3 text-lake-muted leading-relaxed">{description}</p>
+                <p className="mt-4 mb-5 text-sm text-lake-mist">
+                  {project.technologies.map((t) => t.title).join(" · ")}
+                </p>
+                <div className="mt-auto flex flex-wrap justify-between gap-2 border-t border-lake-muted/15 pt-3">
+                  <a
+                    className="action"
+                    href={project.links.github.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <BsGithub aria-hidden />
+                    {copy.githubLabel}
+                    <span className="sr-only"> – {title}</span>
+                  </a>
+                  <a
+                    className="action text-lake-peach"
+                    href={project.links.deploy.url + (project.id === 1 ? locale : "")}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {copy.deployLabel}
+                    <span className="sr-only"> – {title}</span>
+                    <BsArrowUpRight aria-hidden />
+                  </a>
                 </div>
               </div>
-              </div>
-            );
-          })}
-        </div>
+            </article>
+          );
+        })}
       </div>
-    </motion.section>
+    </section>
   );
-};
-
-export default Projects;
+}

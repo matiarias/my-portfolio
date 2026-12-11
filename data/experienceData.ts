@@ -12,7 +12,8 @@ export const workExperience: WorkExperience[] = [
       { id: 500, skillJob: "TypeScript" },
       { id: 600, skillJob: "JavaScript" },
       { id: 700, skillJob: "Styled Components" },
-      { id: 800, skillJob: "Testing with Jest and Testing Library" },
+      { id: 800, skillJob: "Jest · Testing Library" },
+      { id: 900, skillJob: "Windsurf" },
     ],
   },
   {
