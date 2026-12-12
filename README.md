@@ -10,17 +10,17 @@ I build accessible interfaces with React, TypeScript and Next.js, and services w
 
 ## On mobile
 
-| Home                                                               | Navigation                                                                                   | Projects                                                                                               |
-| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| ![Spanish homepage with music paused](docs/screenshots/mobile.jpg) | ![Open mobile menu with section links and social profiles](docs/screenshots/mobile-menu.jpg) | ![Single-column project gallery starting with Callejón de noche](docs/screenshots/mobile-projects.jpg) |
+| Home                                                               | Navigation                                                                                                                  | Projects                                                                                                   |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| ![Spanish homepage with music paused](docs/screenshots/mobile.jpg) | ![Mobile menu with Inicio highlighted in peach above the other sections and social links](docs/screenshots/mobile-menu.jpg) | ![Single-column project gallery starting with Portfolio interactivo](docs/screenshots/mobile-projects.jpg) |
 
-Switch between English and Spanish without losing the section link. The mobile menu locks background scrolling and supports touch, keyboard navigation and Escape. Reduced motion disables parallax and animated transitions. The main content is available without JavaScript.
+Switch between English and Spanish without losing the section link. The mobile menu highlights the current section in peach, locks background scrolling and supports touch, keyboard navigation and Escape. Framer Motion adds depth to the mountain scene as you scroll. Reduced motion disables parallax and animated transitions. The main content is available without JavaScript.
 
 ## Explore the work
 
 - [About](https://matiasarias.vercel.app/#about) covers frontend architecture, accessibility, testing and how I work with AI agents.
 - [Experience](https://matiasarias.vercel.app/#experience) groups roles by company. Expand each period to see more achievements.
-- [Projects](https://matiasarias.vercel.app/#projects) includes six demos with source links, starting with [Callejón de noche](https://github.com/matiarias/portfolio-experimental).
+- [Projects](https://matiasarias.vercel.app/#projects) includes six demos with source links, starting with [Interactive Portfolio](https://github.com/matiarias/portfolio-experimental).
 - [Contact](https://matiasarias.vercel.app/#contact) offers direct email, a copy button with accessible feedback, LinkedIn and GitHub.
 
 <details>
@@ -77,3 +77,13 @@ Husky formats staged files on commit and checks project formatting before push. 
 Review [README.md](README.md) and [AGENTS.md](AGENTS.md) before every commit and push. Update them as needed. Complete the [pull request template](.github/pull_request_template.md) with evidence, documentation and desktop and mobile screenshots for visual changes.
 
 [LinkedIn](https://www.linkedin.com/in/matiasarias27) · [GitHub](https://github.com/matiarias) · [Email](mailto:maticarlosarias@gmail.com)
+
+## Project skills
+
+The visual design guide is included in the repository. To restore the three optional guides for browser behavior, React and accessibility at the revisions in [skills-lock.json](skills-lock.json), run the following from the repository root. They are independent of the app build.
+
+```sh
+npx skills experimental_install --frozen-lockfile --agent codex
+```
+
+See [AGENTS.md](AGENTS.md) for when to use each guide.

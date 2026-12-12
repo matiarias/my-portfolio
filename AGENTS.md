@@ -50,7 +50,7 @@ styles/globals.css     Tailwind global y componentes visuales comunes
 - Mantener la densidad actual de secciones: `py-10` en mobile y `md:py-14` en desktop. No duplicar márgenes verticales entre secciones sin un motivo de contenido.
 - Los títulos de sección no usan labels decorativos como `Signal / …`.
 - Todo control interactivo debe tener etiqueta accesible, `focus-visible` y soporte para `prefers-reduced-motion`.
-- La navegación móvil usa un drawer Obsidian glass. Cuando está abierto, el documento se bloquea con `body` fijo para evitar scroll de fondo; el drawer usa `100dvh` y es su propia región desplazable. Conservar cierre por overlay, Escape, botón y links internos.
+- La navegación móvil usa un panel lateral azul tinta con fondo translúcido. Cuando está abierto, el documento se bloquea con `body` fijo para evitar scroll de fondo; el drawer usa `100dvh` y es su propia región desplazable. Resaltar el enlace activo mediante `aria-current="location"`, borde lateral, fondo durazno tenue y negrita. Conservar cierre por overlay, Escape, botón y links internos.
 - La grilla de Experience no debe usar un fondo o borde de contenedor que produzca celdas vacías; cada card posee su propio borde y superficie.
 
 - Conservar el encuadre 2:1 de los WebP y las coordenadas de luz del refugio en el SVG. La luz depende de la reproducción real. Al cambiar la portada, regenerar las tarjetas sociales en ambos idiomas.
@@ -77,13 +77,13 @@ npm run build
 npm run test:e2e
 ```
 
-`npm run lint` usa la configuración flat en `eslint.config.mjs`; no usar `next lint`.
+`npm run lint` usa la configuración flat en `eslint.config.mjs`; no usar `next lint`. El chequeo usa el validador generado por `next typegen` en `.next/types`. Excluir solo su duplicado `.next/dev/types/validator.ts` para que el servidor local y el build puedan coexistir sin declarar dos veces `PagesPageConfig`.
 
 ## Flujo de trabajo
 
 - Revisar README.md y AGENTS.md antes de cada commit y push. Actualizarlos siempre que cambien comandos, convenciones, arquitectura, interfaz, dependencias relevantes o flujos de uso.
 - Instalar con npm ci. Husky ejecuta lint-staged al confirmar cambios y verifica el formato completo antes del push. Para aplicar Prettier a todo el repositorio usar npm run format.
-- Conservar la portada ilustrada de San Juan sin partículas, con profundidad opcional, música por gesto y movimiento reducido. Mantener contenido semántico del servidor, seis proyectos equivalentes y trayectoria agrupada por empresa.
+- Conservar la portada ilustrada de San Juan sin partículas, con profundidad controlada por `scroll` de Framer Motion, música por gesto y movimiento reducido. Mantener contenido semántico del servidor, seis proyectos equivalentes y trayectoria agrupada por empresa.
 - Verificar ambos idiomas, teclado, foco, audio y mobile. Ejecutar Playwright contra el build en 3100 o PLAYWRIGHT_BASE_URL. Mantener su imagen de CI sincronizada con la versión instalada y auditar el lockfile sin aplicar correcciones automáticas.
 
 ## Documentación y evidencia de cada PR
@@ -93,6 +93,14 @@ npm run test:e2e
 - Si cambia la interfaz, insertar capturas reales de escritorio y móvil con texto alternativo, incluyendo los estados e idiomas relevantes. Guardarlas en docs/screenshots y usar enlaces que funcionen en GitHub. Si no hay cambios visuales, indicarlo y adjuntar evidencia técnica equivalente.
 - Verificar enlaces, omitir datos privados y explicar cómo revertir los cambios.
 
-## Skill de UI
+## Skills del proyecto
 
 Antes de iniciar un refactor visual relevante, leer `.agents/skills/frontend-design/SKILL.md` completo y seguir su guía. La copia local proviene de [Anthropic Skills](https://github.com/anthropics/skills) y se distribuye bajo Apache-2.0; su licencia está junto a la skill.
+
+Restaurar las tres guías adicionales desde la raíz con `npx skills experimental_install --frozen-lockfile --agent codex`. Sus revisiones están en `skills-lock.json`. Conservar la copia local de `frontend-design`. Leer el archivo `SKILL.md` correspondiente en `.agents/skills/<nombre>/` según la tarea.
+
+- `modern-web-guidance` para CSS, navegación y comportamiento del navegador. Consultar la guía del patrón y comprobar la compatibilidad.
+- `vercel-react-best-practices` para componentes de React y Next.js, efectos y rendimiento.
+- `web-design-guidelines` para revisar semántica, accesibilidad, teclado, foco e interacción táctil.
+
+Mantener el nombre «Portfolio interactivo» en español e «Interactive Portfolio» en inglés, tanto en About como en Projects y sus capturas.

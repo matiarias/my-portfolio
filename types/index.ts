@@ -20,12 +20,6 @@ export interface Project {
   links: ProjectLinks;
 }
 
-export interface Skill {
-  id: number;
-  title: string;
-  image: string;
-}
-
 export interface WorkSkill {
   id: number;
   skillJob: string;

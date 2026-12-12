@@ -66,7 +66,7 @@ export default function Contact() {
     },
   ];
   return (
-    <section className="section-shell" id="contact">
+    <section tabIndex={-1} className="section-shell" id="contact">
       <TitleSections title={contact.title} />
       <div className="flex flex-wrap gap-4 justify-between items-end mb-8">
         <div className="max-w-2xl">

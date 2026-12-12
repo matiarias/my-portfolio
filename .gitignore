@@ -35,3 +35,8 @@ yarn-error.log*
 /test-results/
 /playwright-report/
 next-env.d.ts
+
+# Restored from skills-lock.json
+/.agents/skills/modern-web-guidance/
+/.agents/skills/vercel-react-best-practices/
+/.agents/skills/web-design-guidelines/

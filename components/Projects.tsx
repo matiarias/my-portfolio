@@ -8,13 +8,14 @@ export default function Projects() {
   const { projects: copy } = usePortfolioContent();
   const { locale } = useRouter();
   return (
-    <section id="projects" className="section-shell">
+    <section tabIndex={-1} id="projects" className="section-shell">
       <TitleSections title={copy.title} />
       <div className="grid md:grid-cols-2 gap-6">
         {projects.map((project) => {
           const { title, description } = copy.items[project.id];
           return (
             <article
+              tabIndex={-1}
               id={"project-" + project.id}
               key={project.id}
               className="panel project flex flex-col"

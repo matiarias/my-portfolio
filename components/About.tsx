@@ -25,7 +25,7 @@ export default function About() {
     return () => observer.disconnect();
   }, []);
   return (
-    <section id="about" ref={section} className="section-shell">
+    <section tabIndex={-1} id="about" ref={section} className="section-shell">
       <TitleSections title={about.title} />
       <div className="about-grid">
         <div className="space-y-5">

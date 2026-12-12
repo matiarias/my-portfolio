@@ -4,9 +4,11 @@ test("locale and project anchors", async ({ page }) => {
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/es#projects");
   await expect(page.locator("#projects article")).toHaveCount(6);
+  await expect(page.locator("#project-1 h3")).toHaveText("Portfolio interactivo");
   await page.getByRole("button", { name: "EN", exact: true }).click();
   await expect(page).toHaveURL(/\/#projects$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator("#project-1 h3")).toHaveText("Interactive Portfolio");
   expect(errors).toEqual([]);
 });
 test("mobile keyboard and scroll lock", async ({ page }) => {
@@ -21,7 +23,40 @@ test("mobile keyboard and scroll lock", async ({ page }) => {
   await page.getByRole("dialog").getByText("Experience").click();
   await expect(page).toHaveURL(/#experience$/);
   await expect(page.locator("#experience h2")).toBeInViewport();
+  await expect(page.locator('nav a[aria-current="location"]').first()).toHaveText("Experience");
+  await menu.click();
+  await expect(page.locator('dialog a[aria-current="location"]')).toHaveText("Experience");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#experience h2")).toBeInViewport();
 });
+test("mobile menu closes by touch and keeps the page position", async ({ browser }) => {
+  const page = await browser.newPage({
+    viewport: { width: 375, height: 667 },
+    hasTouch: true,
+    reducedMotion: "reduce",
+  });
+  await page.goto("/es#projects");
+  await expect(page.locator("#projects h2")).toBeInViewport();
+  const trigger = page.getByRole("button", { name: "Abrir menú de navegación" });
+  const dialog = page.getByRole("dialog");
+  const position = await page.evaluate(() => window.scrollY);
+  await trigger.tap();
+  await expect(dialog).toBeVisible();
+  const active = dialog.locator('a[aria-current="location"]');
+  await expect(active).toHaveText("Proyectos");
+  await expect(active).toHaveCSS("font-weight", "700");
+  await expect(active).toHaveCSS("background-color", "rgba(255, 175, 140, 0.1)");
+  await page.touchscreen.tap(365, 300);
+  await expect(dialog).toBeHidden();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(position);
+  await trigger.tap();
+  await dialog.getByRole("button", { name: /Cerrar/ }).tap();
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(position);
+  await page.close();
+});
+
 test("optional music", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Play background music" }).click();
@@ -87,9 +122,10 @@ test("contact, profile links and social metadata", async ({ page }) => {
 });
 test("keyboard navigation to the AI project and expandable achievements", async ({ page }) => {
   await page.goto("/es#about");
-  const project = page.getByRole("link", { name: "Ver Callejón de noche" });
+  const project = page.getByRole("link", { name: "Ver Portfolio interactivo" });
   await project.press("Enter");
   await expect(page).toHaveURL(/#project-1$/);
+  await expect(page.locator("#project-1")).toBeFocused();
   await expect(page.locator("#project-1 h3")).toBeInViewport();
   const toggle = page.locator("#experience summary").first();
   await toggle.press("Enter");

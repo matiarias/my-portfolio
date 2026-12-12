@@ -78,29 +78,45 @@ const NavBar = () => {
 
   const navLinks = content.navigation.links;
   useEffect(() => {
-    const sections = navLinks.map((link) => document.querySelector(link.href));
+    // A fixed body resets window.scrollY while the mobile dialog is open.
+    if (nav) return;
+    const sections = navLinks.map(({ href }) => document.querySelector(href));
+    let offsets: number[] = [];
+    let bottom = 0;
+    let current = "";
     const update = () => {
-      const last = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-      setActive(
-        last
-          ? "#contact"
-          : navLinks[
-              sections.reduce<number>(
-                (idx, section, i) =>
-                  section && section.getBoundingClientRect().top <= 120 ? i : idx,
-                0,
-              )
-            ].href,
+      const y = window.scrollY;
+      let index = navLinks.length - 1;
+      if (y < bottom) {
+        while (index > 0 && offsets[index] > y + 120) index--;
+      }
+      const next = navLinks[index].href;
+      if (current !== next) {
+        current = next;
+        setActive(next);
+      }
+    };
+    // Recalculate after layout changes (including expanded experience entries).
+    const measure = () => {
+      const y = window.scrollY;
+      offsets = sections.map((section) =>
+        section ? section.getBoundingClientRect().top + y : Infinity,
       );
+      bottom = document.documentElement.scrollHeight - window.innerHeight - 2;
+      update();
     };
-    update();
+    const observer = new ResizeObserver(measure);
+    for (const section of sections) if (section) observer.observe(section);
+    observer.observe(document.body);
+    measure();
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    window.addEventListener("resize", measure);
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      window.removeEventListener("resize", measure);
     };
-  }, [navLinks]);
+  }, [nav, navLinks]);
   useIsomorphicLayoutEffect(() => {
     if (!nav) return;
     const modal = dialog.current;
@@ -140,16 +156,18 @@ const NavBar = () => {
             onClick={toggleNav}
             className="rounded-full p-2 text-lake-ivory transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lake-mist md:hidden"
             aria-label={nav ? content.navigation.closeMenu : content.navigation.openMenu}
-            aria-controls="mobile-navigation"
+            aria-haspopup="dialog"
+            aria-controls={nav ? "mobile-navigation" : undefined}
             aria-expanded={nav}
           >
-            <AiOutlineMenu size={28} />
+            <AiOutlineMenu aria-hidden size={28} />
           </button>
         </div>
       </div>
 
       {nav && (
         <dialog
+          id="mobile-navigation"
           ref={dialog}
           aria-label={content.navigation.mobileLabel}
           onCancel={closeNav}
@@ -157,10 +175,7 @@ const NavBar = () => {
           onClick={closeNav}
         >
           <div
-            id="mobile-navigation"
-
-            aria-label={content.navigation.mobileLabel}
-            className="flex h-[100dvh] w-[min(22rem,88vw)] flex-col overflow-y-auto border-r border-lake-mist/20 bg-lake-ink/90 backdrop-blur-xl px-5"
+            className="flex h-[100dvh] w-[min(22rem,88vw)] flex-col overflow-y-auto overscroll-contain border-r border-lake-mist/20 bg-lake-ink/90 backdrop-blur-xl px-5"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="relative flex h-20 items-center justify-end">
@@ -170,7 +185,7 @@ const NavBar = () => {
                 className="rounded-full border border-lake-mist/20 p-2 text-lake-ivory transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lake-mist"
                 aria-label={content.navigation.closeMenu}
               >
-                <AiOutlineClose size={24} />
+                <AiOutlineClose aria-hidden size={24} />
               </button>
 
               <span
@@ -186,7 +201,7 @@ const NavBar = () => {
                     href={href}
                     aria-current={active === href ? "location" : undefined}
                     onClick={handleNavigation}
-                    className="block border-l-2 border-transparent aria-[current=location]:border-lake-peach rounded-r-lg px-4 py-3 text-lg uppercase tracking-[0.08em] text-lake-ivory transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lake-mist"
+                    className="block border-l-2 border-transparent aria-[current=location]:border-lake-peach aria-[current=location]:bg-lake-peach/10 aria-[current=location]:text-lake-peach aria-[current=location]:font-bold rounded-r-lg px-4 py-3 text-lg uppercase tracking-[0.08em] text-lake-ivory transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lake-mist"
                   >
                     {label}
                   </Link>
@@ -207,7 +222,7 @@ const NavBar = () => {
                 aria-label={content.social.linkedin}
                 className="rounded-full border border-lake-mist/30 bg-lake-surface p-3 text-lake-ivory transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lake-mist"
               >
-                <BsLinkedin size={20} />
+                <BsLinkedin aria-hidden size={20} />
               </a>
 
               <a
@@ -217,7 +232,7 @@ const NavBar = () => {
                 aria-label={content.social.github}
                 className="rounded-full border border-lake-mist/30 bg-lake-surface p-3 text-lake-ivory transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lake-mist"
               >
-                <BsGithub size={20} />
+                <BsGithub aria-hidden size={20} />
               </a>
 
               <a
@@ -225,7 +240,7 @@ const NavBar = () => {
                 aria-label={content.social.email}
                 className="rounded-full border border-lake-mist/30 bg-lake-surface p-3 text-lake-ivory transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lake-mist"
               >
-                <AiOutlineMail size={20} />
+                <AiOutlineMail aria-hidden size={20} />
               </a>
             </div>
           </div>

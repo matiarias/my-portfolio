@@ -76,8 +76,8 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
         context:
           "I write project instructions, use skills to guide specialized tasks and connect agents to tools and sources of context through MCP.",
         example:
-          "For Callejón de noche, I used OpenCode to plan the initial architecture and Codex to research and implement features. I set up GitHub Actions to run lint, type checks and tests. With Playwright, I verify in three browsers that music keeps playing when a dialog opens and stops when the visitor switches to reading mode. If a check fails, I track down the cause, fix the code and test the flow again.",
-        link: "Explore Callejón de noche",
+          "For Interactive Portfolio, I used OpenCode to plan the initial architecture and Codex to research and implement features. I set up GitHub Actions to run lint, type checks and tests. With Playwright, I verify in three browsers that music keeps playing when a dialog opens and stops when the visitor switches to reading mode. If a check fails, I track down the cause, fix the code and test the flow again.",
+        link: "Explore Interactive Portfolio",
       },
     },
     experience: {
@@ -123,9 +123,9 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
       deployLabel: "View project",
       items: {
         "1": {
-          title: "Callejón de noche",
+          title: "Interactive Portfolio",
           description:
-            "Walk through a Tokyo alley with my cat Paris, or switch to reading mode to explore the same portfolio without animation.",
+            "Explore Tokyo with my cat Paris as the scenery moves in parallax, or switch to reading mode for a motion-free tour.",
         },
         "2": {
           title: "Videoclub App",
@@ -247,8 +247,8 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
         context:
           "Defino instrucciones para cada proyecto, uso skills para guiar tareas especializadas y conecto los agentes con herramientas y fuentes de contexto mediante MCP.",
         example:
-          "En Callejón de noche usé OpenCode para definir la arquitectura inicial y Codex para investigar e implementar funcionalidades. Configuré GitHub Actions para ejecutar el linter, verificar los tipos y correr las pruebas. Con Playwright compruebo en tres navegadores que la música siga sonando al abrir un diálogo y se detenga al pasar al modo lectura. Si algo falla, investigo la causa, corrijo el código y vuelvo a probar el recorrido.",
-        link: "Ver Callejón de noche",
+          "En el proyecto «Portfolio interactivo» usé OpenCode para definir la arquitectura inicial y Codex para investigar e implementar funcionalidades. Configuré GitHub Actions para ejecutar el linter, verificar los tipos y correr las pruebas. Con Playwright compruebo en tres navegadores que la música siga sonando al abrir un diálogo y se detenga al pasar al modo lectura. Si algo falla, investigo la causa, corrijo el código y vuelvo a probar el recorrido.",
+        link: "Ver Portfolio interactivo",
       },
     },
     experience: {
@@ -294,9 +294,9 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
       deployLabel: "Ver proyecto",
       items: {
         "1": {
-          title: "Callejón de noche",
+          title: "Portfolio interactivo",
           description:
-            "Recorré un callejón de Tokio con mi gata Paris o elegí el modo lectura para explorar el mismo portfolio sin animaciones.",
+            "Recorré Tokio con mi gata Paris en una escena con efecto parallax o activá el modo lectura para navegar sin animaciones.",
         },
         "2": {
           title: "Videoclub App",
