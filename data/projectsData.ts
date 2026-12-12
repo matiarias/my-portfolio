@@ -3,8 +3,8 @@ import type { Project } from "@/types";
 export const projects: Project[] = [
   {
     id: 1,
-    image: "/assets/projects/alley.jpg",
-    mobileImage: "/assets/projects/alley-mobile.jpg",
+    image: "/assets/projects/interactive-portfolio.jpg",
+    mobileImage: "/assets/projects/interactive-portfolio-mobile.jpg",
     technologies: ["Next.js", "React", "TypeScript", "Tailwind", "GSAP"].map((title, i) => ({
       id: 11 + i,
       title,
