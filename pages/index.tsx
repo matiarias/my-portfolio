@@ -11,12 +11,12 @@ import Experience from "@/components/Experience";
 import { usePortfolioContent } from "@/hooks/usePortfolioContent";
 
 export default function Home() {
-  const { locale } = useRouter();
+  const { locale = "es" } = useRouter();
   const content = usePortfolioContent();
   const shareImage =
     "https://matiasarias.vercel.app/assets/andes-social" + (locale === "es" ? "-es" : "") + ".jpg";
   const canonicalUrl =
-    locale === "es" ? "https://matiasarias.vercel.app/es" : "https://matiasarias.vercel.app/";
+    locale === "en" ? "https://matiasarias.vercel.app/en" : "https://matiasarias.vercel.app/";
 
   return (
     <>
@@ -40,10 +40,12 @@ export default function Home() {
         <meta name="keywords" content={content.metadata.keywords} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#101923" />
-        <link rel="icon" href="/favicon.png" type="image/png" />
+        <link rel="icon" href="/favicon.png" sizes="180x180" type="image/png" />
+        <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/favicon.png" />
         <link rel="canonical" href={canonicalUrl} />
-        <link rel="alternate" hrefLang="en" href="https://matiasarias.vercel.app/" />
-        <link rel="alternate" hrefLang="es" href="https://matiasarias.vercel.app/es" />
+        <link rel="alternate" hrefLang="en" href="https://matiasarias.vercel.app/en" />
+        <link rel="alternate" hrefLang="es" href="https://matiasarias.vercel.app/" />
         <link rel="alternate" hrefLang="x-default" href="https://matiasarias.vercel.app/" />
 
         <meta property="og:type" content="website" />

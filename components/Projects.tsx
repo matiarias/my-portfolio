@@ -6,7 +6,7 @@ import { projects } from "@/data/projectsData";
 import { usePortfolioContent } from "@/hooks/usePortfolioContent";
 export default function Projects() {
   const { projects: copy } = usePortfolioContent();
-  const { locale } = useRouter();
+  const { locale = "es" } = useRouter();
   return (
     <section tabIndex={-1} id="projects" className="section-shell">
       <TitleSections title={copy.title} />

@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
   agentRules: false,
   devIndicators: false,
   i18n: {
-    locales: ["en", "es"],
-    defaultLocale: "en",
+    locales: ["es", "en"],
+    defaultLocale: "es",
     localeDetection: false,
   },
 };

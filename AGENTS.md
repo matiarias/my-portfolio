@@ -59,7 +59,8 @@ styles/globals.css     Tailwind global y componentes visuales comunes
 ## Contenido y metadatos
 
 - Hero: Software Engineer, React, TypeScript, Next.js, Node.js, NestJS y agentic development como propuesta principal. Santander y banking aparecen como evidencia dentro de Experience, no como posicionamiento principal.
-- El portfolio usa i18n nativo del Pages Router: inglés en `/` y español en `/es`. Mantener los metadatos, `html[lang]`, canonical y alternates en ambos idiomas.
+- El portfolio usa i18n nativo del Pages Router: español por defecto en `/` e inglés en `/en`, sin detección automática. Mantener los enlaces antiguos de `/es` con la URL canónica `/`, sin redirección adicional. Mantener los metadatos, `html[lang]`, canonical y alternates en ambos idiomas.
+- Mantener el favicon de la cordillera en `public/favicon.svg` y su versión PNG de 180 × 180 para iOS y navegadores sin soporte SVG.
 - El selector `EN | ES` se ubica en el extremo derecho del navbar y debe preservar la sección hash actual al cambiar idioma.
 - About puede incluir: GitHub Copilot, OpenCode, Devin, Claude Code y Codex. No añadir Cursor sin una fuente actualizada que lo respalde.
 - Mantener título, description, Open Graph y Twitter de `pages/index.tsx` alineados con el Hero.

@@ -6,7 +6,7 @@ import type { PortfolioLocale } from "@/types";
 const LanguageSwitcher = () => {
   const router = useRouter();
   const content = usePortfolioContent();
-  const activeLocale: PortfolioLocale = router.locale === "es" ? "es" : "en";
+  const activeLocale: PortfolioLocale = router.locale === "en" ? "en" : "es";
 
   const changeLanguage = (locale: PortfolioLocale) => {
     if (locale === activeLocale) return;
