@@ -1,10 +1,10 @@
 # Matias Arias · Software Engineer
 
-[Explore in English](https://matiasarias.vercel.app/) · [Ver en español](https://matiasarias.vercel.app/es) · [Projects](https://matiasarias.vercel.app/#projects) · [Contact](https://matiasarias.vercel.app/#contact)
+[Ver en español](https://matiasarias.vercel.app/) · [Explore in English](https://matiasarias.vercel.app/en) · [Projects](https://matiasarias.vercel.app/en#projects) · [Contact](https://matiasarias.vercel.app/en#contact)
 
 I build accessible interfaces with React, TypeScript and Next.js, and services with Node.js and NestJS. This bilingual portfolio opens on an illustrated evening at Punta Negra, San Juan, Argentina.
 
-![Desktop homepage with the mountains at dusk, music playing and a lit cabin reflected in the lake](docs/screenshots/desktop.jpg)
+![Spanish desktop homepage with the mountains at dusk, music playing and a lit cabin reflected in the lake](docs/screenshots/desktop.jpg)
 
 **Try the music control.** The cabin window lights up when playback starts. Pause the track and the reflection fades. Audio is optional and starts only after a user gesture.
 
@@ -18,10 +18,10 @@ Switch between English and Spanish without losing the section link. The mobile m
 
 ## Explore the work
 
-- [About](https://matiasarias.vercel.app/#about) covers frontend architecture, accessibility, testing and how I work with AI agents.
-- [Experience](https://matiasarias.vercel.app/#experience) groups roles by company. Expand each period to see more achievements.
-- [Projects](https://matiasarias.vercel.app/#projects) includes six demos with source links, starting with [Interactive Portfolio](https://github.com/matiarias/portfolio-experimental).
-- [Contact](https://matiasarias.vercel.app/#contact) offers direct email, a copy button with accessible feedback, LinkedIn and GitHub.
+- [About](https://matiasarias.vercel.app/en#about) covers frontend architecture, accessibility, testing and how I work with AI agents.
+- [Experience](https://matiasarias.vercel.app/en#experience) groups roles by company. Expand each period to see more achievements.
+- [Projects](https://matiasarias.vercel.app/en#projects) includes six demos with source links, starting with [Interactive Portfolio](https://github.com/matiarias/portfolio-experimental).
+- [Contact](https://matiasarias.vercel.app/en#contact) offers direct email, a copy button with accessible feedback, LinkedIn and GitHub.
 
 <details>
 <summary>More screenshots · About, experience, projects and contact</summary>
@@ -44,7 +44,7 @@ npm ci
 npm run dev
 ```
 
-Open [English](http://localhost:3000/) or [Spanish](http://localhost:3000/es). The site uses Next.js 16 Pages Router, React 19, TypeScript, Tailwind CSS 3, Framer Motion and locally hosted Sora and Lato fonts.
+Open [Spanish](http://localhost:3000/) by default or [English](http://localhost:3000/en). Existing `/es` links still work, with `/` as the canonical Spanish URL. The site uses Next.js 16 Pages Router, React 19, TypeScript, Tailwind CSS 3, Framer Motion and locally hosted Sora and Lato fonts.
 
 ## Find your way around
 
@@ -55,6 +55,8 @@ Open [English](http://localhost:3000/) or [Spanish](http://localhost:3000/es). T
 | Sections and the cabin lighting              | [Components](components/) and [landscape SVG](components/Landscape.tsx)            |
 | Punta Negra colors, motion and layout        | [Tailwind tokens](tailwind.config.ts) and [global styles](styles/globals.css)      |
 | Keyboard, audio and responsive behavior      | [Component tests](test/) and [browser tests](e2e/)                                 |
+
+The [mountain favicon](public/favicon.svg) pairs the peaks of an M with the setting sun. Its [180 × 180 PNG](public/favicon.png) also serves as the Apple touch icon.
 
 The two WebP sizes use the same 2:1 framing so the SVG lights line up with the cabin. Refresh the English and Spanish social cards and the [repository screenshots](docs/screenshots/) when the design changes.
 

@@ -2,18 +2,21 @@ import { test, expect } from "@playwright/test";
 test("locale and project anchors", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/es#projects");
+  await page.goto("/#projects");
   await expect(page.locator("#projects article")).toHaveCount(6);
   await expect(page.locator("#project-1 h3")).toHaveText("Portfolio interactivo");
   await page.getByRole("button", { name: "EN", exact: true }).click();
-  await expect(page).toHaveURL(/\/#projects$/);
+  await expect(page).toHaveURL(/\/en#projects$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator("#project-1 h3")).toHaveText("Interactive Portfolio");
+  await page.getByRole("button", { name: "ES", exact: true }).click();
+  await expect(page).toHaveURL(/\/#projects$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
   expect(errors).toEqual([]);
 });
 test("mobile keyboard and scroll lock", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 740 });
-  await page.goto("/");
+  await page.goto("/en");
   const menu = page.getByRole("button", { name: "Open navigation menu" });
   await menu.click();
   await expect(page.locator("body")).toHaveCSS("position", "fixed");
@@ -35,7 +38,7 @@ test("mobile menu closes by touch and keeps the page position", async ({ browser
     hasTouch: true,
     reducedMotion: "reduce",
   });
-  await page.goto("/es#projects");
+  await page.goto("/#projects");
   await expect(page.locator("#projects h2")).toBeInViewport();
   const trigger = page.getByRole("button", { name: "Abrir menú de navegación" });
   const dialog = page.getByRole("dialog");
@@ -58,7 +61,7 @@ test("mobile menu closes by touch and keeps the page position", async ({ browser
 });
 
 test("optional music", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/en");
   await page.getByRole("button", { name: "Play background music" }).click();
   const lamp = page.locator(".cabin-light");
   await expect(lamp).toHaveCSS("opacity", "1");
@@ -68,7 +71,7 @@ test("optional music", async ({ page }) => {
 });
 test("responsive layout and reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/es");
+  await page.goto("/");
   for (const width of [320, 375, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 800 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
@@ -85,14 +88,14 @@ test("responsive layout and reduced motion", async ({ page }) => {
 });
 test("semantic content without JS", async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
-  await page.goto("/es");
+  await page.goto("/");
   await expect(page.getByRole("heading", { name: "Sobre mí" })).toBeVisible();
   await expect(page.locator("#contact")).toHaveCSS("opacity", "1");
   await page.close();
 });
 
 test("contact, profile links and social metadata", async ({ page }) => {
-  await page.goto("/es#contact");
+  await page.goto("/#contact");
   const contact = page.locator("#contact");
   await expect(contact.locator(".contact-card")).toHaveCount(3);
   await expect(contact.getByRole("link", { name: /Escribime/ })).toHaveAttribute(
@@ -113,7 +116,7 @@ test("contact, profile links and social metadata", async ({ page }) => {
     /andes-social-es.jpg$/,
   );
   await page.getByRole("button", { name: "EN", exact: true }).click();
-  await expect(page).toHaveURL(/\/#contact$/);
+  await expect(page).toHaveURL(/\/en#contact$/);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     "content",
     /andes-social.jpg$/,
@@ -121,7 +124,7 @@ test("contact, profile links and social metadata", async ({ page }) => {
   await expect(contact.getByRole("button", { name: "Copy email" })).toBeVisible();
 });
 test("keyboard navigation to the AI project and expandable achievements", async ({ page }) => {
-  await page.goto("/es#about");
+  await page.goto("/#about");
   const project = page.getByRole("link", { name: "Ver Portfolio interactivo" });
   await project.press("Enter");
   await expect(page).toHaveURL(/#project-1$/);
@@ -130,4 +133,36 @@ test("keyboard navigation to the AI project and expandable achievements", async 
   const toggle = page.locator("#experience summary").first();
   await toggle.press("Enter");
   await expect(page.locator("#experience details").first()).toHaveAttribute("open", "");
+});
+
+test("Spanish is the default even with English browser preferences", async ({ browser }) => {
+  const page = await browser.newPage({ locale: "en-US", javaScriptEnabled: false });
+  await page.goto("/es?ref=legacy#projects");
+  await expect(page).toHaveURL(/\/es\?ref=legacy#projects$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://matiasarias.vercel.app/",
+  );
+  const root = "https://matiasarias.vercel.app/";
+  for (const [path, lang] of [
+    ["", "es"],
+    ["en", "en"],
+  ]) {
+    await page.goto("/" + path);
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", root + path);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", root + path);
+    for (const language of ["es", "en", "x-default"]) {
+      await expect(page.locator(`link[hreflang="${language}"]`)).toHaveAttribute(
+        "href",
+        root + (language === "en" ? "en" : ""),
+      );
+    }
+    await expect(page.locator('link[rel="icon"][sizes="any"]')).toHaveAttribute(
+      "href",
+      "/favicon.svg",
+    );
+  }
+  await page.close();
 });

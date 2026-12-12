@@ -11,7 +11,7 @@ export default class PortfolioDocument extends Document<PortfolioDocumentProps> 
 
     return {
       ...initialProps,
-      locale: context.locale === "es" ? "es" : "en",
+      locale: context.locale === "en" ? "en" : "es",
     };
   }
 
