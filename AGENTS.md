@@ -33,7 +33,7 @@ data/                  Datos estáticos tipados
 hooks/                 Hooks compartidos, incluido acceso al contenido localizado
 types/                 Interfaces compartidas
 styles/globals.css     Tailwind global y componentes visuales comunes
-.agents/skills/        Skills locales compartidas por agentes
+.agents/skills/        Skills externas instaladas localmente (ignoradas por Git)
 ```
 
 - Usar el alias `@/` para imports internos.
@@ -96,10 +96,11 @@ npm run test:e2e
 
 ## Skills del proyecto
 
-Antes de iniciar un refactor visual relevante, leer `.agents/skills/frontend-design/SKILL.md` completo y seguir su guía. La copia local proviene de [Anthropic Skills](https://github.com/anthropics/skills) y se distribuye bajo Apache-2.0; su licencia está junto a la skill.
+Las cuatro skills externas se versionan en `skills-lock.json`. Después de `npm ci`, ejecutar `npm run skills:install` desde la raíz al clonar o cuando cambie el lockfile. La CLI verifica los hashes y restaura las carpetas en `.agents/skills/`, ignorada por Git. El build y el despliegue son independientes de este paso.
 
-Restaurar las tres guías adicionales desde la raíz con `npx skills experimental_install --frozen-lockfile --agent codex`. Sus revisiones están en `skills-lock.json`. Conservar la copia local de `frontend-design`. Leer el archivo `SKILL.md` correspondiente en `.agents/skills/<nombre>/` según la tarea.
+Revisar la fuente, el commit y los hashes al actualizar dependencias de skills. Mantener las convenciones propias en este documento. Leer el `SKILL.md` correspondiente según la tarea.
 
+- `frontend-design` para diseño visual. Leer `.agents/skills/frontend-design/SKILL.md` completo antes de iniciar un refactor visual relevante y seguir su guía.
 - `modern-web-guidance` para CSS, navegación y comportamiento del navegador. Consultar la guía del patrón y comprobar la compatibilidad.
 - `vercel-react-best-practices` para componentes de React y Next.js, efectos y rendimiento.
 - `web-design-guidelines` para revisar semántica, accesibilidad, teclado, foco e interacción táctil.

@@ -82,10 +82,10 @@ Review [README.md](README.md) and [AGENTS.md](AGENTS.md) before every commit and
 
 ## Project skills
 
-The visual design guide is included in the repository. To restore the three optional guides for browser behavior, React and accessibility at the revisions in [skills-lock.json](skills-lock.json), run the following from the repository root. They are independent of the app build.
+After `npm ci`, run this once per clone if you use Codex, and again whenever [skills-lock.json](skills-lock.json) changes.
 
 ```sh
-npx skills experimental_install --frozen-lockfile --agent codex
+npm run skills:install
 ```
 
-See [AGENTS.md](AGENTS.md) for when to use each guide.
+This restores the four external guides to `.agents/skills/` from pinned commits and verifies their hashes. Git ignores the installed files. Keep project conventions in [AGENTS.md](AGENTS.md), since restoring skills can replace local edits. The site builds and runs without downloading the guides.
