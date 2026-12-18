@@ -2,6 +2,21 @@ import type { Project } from "@/types";
 
 export const projects: Project[] = [
   {
+    id: 7,
+    featured: true,
+    image: {
+      es: "/assets/projects/radio-atlas-es.webp",
+      en: "/assets/projects/radio-atlas-en.webp",
+    },
+    technologies: ["Next.js", "TypeScript", "MapLibre GL", "TanStack Query", "Tailwind"].map(
+      (title, i) => ({ id: 71 + i, title }),
+    ),
+    links: {
+      github: { url: "https://github.com/matiarias/radio-atlas" },
+      deploy: { url: "https://radio-atlas-mu.vercel.app/", localized: true },
+    },
+  },
+  {
     id: 1,
     image: "/assets/projects/interactive-portfolio.jpg",
     mobileImage: "/assets/projects/interactive-portfolio-mobile.jpg",
@@ -11,7 +26,7 @@ export const projects: Project[] = [
     })),
     links: {
       github: { url: "https://github.com/matiarias/portfolio-experimental" },
-      deploy: { url: "https://mati-arias-portfolio.vercel.app/" },
+      deploy: { url: "https://mati-arias-portfolio.vercel.app/", localized: true },
     },
   },
   {

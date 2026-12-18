@@ -6,27 +6,38 @@ import { projects } from "@/data/projectsData";
 import { usePortfolioContent } from "@/hooks/usePortfolioContent";
 export default function Projects() {
   const { projects: copy } = usePortfolioContent();
-  const { locale = "es" } = useRouter();
+  const locale = useRouter().locale === "en" ? "en" : "es";
   return (
     <section tabIndex={-1} id="projects" className="section-shell">
       <TitleSections title={copy.title} />
       <div className="grid md:grid-cols-2 gap-6">
         {projects.map((project) => {
           const { title, description } = copy.items[project.id];
+          const {
+            featured,
+            image,
+            links: { deploy },
+          } = project;
           return (
             <article
               tabIndex={-1}
               id={"project-" + project.id}
               key={project.id}
-              className="panel project flex flex-col"
+              className={`panel project flex flex-col ${featured ? "md:col-span-2 lg:grid lg:grid-cols-[56%_1fr]" : ""}`}
             >
-              <div className="relative aspect-video overflow-hidden project-preview">
+              <div
+                className={`relative aspect-video overflow-hidden project-preview ${featured ? "lg:aspect-auto lg:rounded-l-[19px] lg:rounded-tr-none" : ""}`}
+              >
                 <Image
                   fill
-                  className="object-cover object-top"
-                  src={project.image}
+                  className={featured ? "object-cover object-left-top" : "object-cover object-top"}
+                  src={typeof image === "string" ? image : image[locale]}
                   alt=""
-                  sizes="(max-width:768px) 100vw, (max-width:1152px) 50vw, 524px"
+                  sizes={
+                    featured
+                      ? "(max-width:1023px) 100vw, (max-width:1152px) 56vw, 610px"
+                      : "(max-width:768px) 100vw, (max-width:1152px) 50vw, 524px"
+                  }
                 />
                 {project.mobileImage && (
                   <Image
@@ -38,8 +49,12 @@ export default function Projects() {
                   />
                 )}
               </div>
-              <div className="p-6 flex flex-1 flex-col">
-                <h3 className="text-2xl">{title}</h3>
+              <div
+                className={`p-6 flex flex-1 flex-col ${featured ? "lg:p-8 lg:justify-center" : ""}`}
+              >
+                <h3 className={featured ? "text-2xl lg:text-[2rem] lg:leading-tight" : "text-2xl"}>
+                  {title}
+                </h3>
                 <p className="mt-3 text-lake-muted leading-relaxed">{description}</p>
                 <p className="mt-4 mb-5 text-sm text-lake-mist">
                   {project.technologies.map((t) => t.title).join(" · ")}
@@ -57,7 +72,7 @@ export default function Projects() {
                   </a>
                   <a
                     className="action text-lake-peach"
-                    href={project.links.deploy.url + (project.id === 1 ? locale : "")}
+                    href={deploy.url + (deploy.localized ? locale : "")}
                     target="_blank"
                     rel="noreferrer"
                   >

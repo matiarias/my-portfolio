@@ -53,7 +53,7 @@ styles/globals.css     Tailwind global y componentes visuales comunes
 - La navegación móvil usa un panel lateral azul tinta con fondo translúcido. Cuando está abierto, el documento se bloquea con `body` fijo para evitar scroll de fondo; el drawer usa `100dvh` y es su propia región desplazable. Resaltar el enlace activo mediante `aria-current="location"`, borde lateral, fondo durazno tenue y negrita. Conservar cierre por overlay, Escape, botón y links internos.
 - La grilla de Experience no debe usar un fondo o borde de contenedor que produzca celdas vacías; cada card posee su propio borde y superficie.
 
-- Conservar el encuadre 2:1 de los WebP y las coordenadas de luz del refugio en el SVG. La luz depende de la reproducción real. Al cambiar la portada, regenerar las tarjetas sociales en ambos idiomas.
+- Conservar el encuadre 2:1 de los WebP y las coordenadas de luz del refugio en el SVG. La luz depende de la reproducción real. Al cambiar la portada o el texto social, regenerar las tarjetas en ambos idiomas con npm run cards. Mantener robots.txt y sitemap.xml alineados con las URL canónicas.
 - Mantener independientes los controles de envío y copia de email. Usar enlaces reales para LinkedIn y GitHub.
 
 ## Contenido y metadatos
@@ -83,8 +83,8 @@ npm run test:e2e
 ## Flujo de trabajo
 
 - Revisar README.md y AGENTS.md antes de cada commit y push. Actualizarlos siempre que cambien comandos, convenciones, arquitectura, interfaz, dependencias relevantes o flujos de uso.
-- Instalar con npm ci. Husky ejecuta lint-staged al confirmar cambios y verifica el formato completo antes del push. Para aplicar Prettier a todo el repositorio usar npm run format.
-- Conservar la portada ilustrada de San Juan sin partículas, con profundidad controlada por `scroll` de Framer Motion, música por gesto y movimiento reducido. Mantener contenido semántico del servidor, seis proyectos equivalentes y trayectoria agrupada por empresa.
+- Instalar con npm ci. Husky valida ramas al crearlas, en el commit y en el destino del push. Usar main o una descripción con prefijo feat/, fix/, refactor/, chore/, docs/, test/, ci/ o codex/. Conservar lint-staged al confirmar y format:check antes del push. Para aplicar Prettier a todo el repositorio usar npm run format.
+- Conservar la portada ilustrada de San Juan sin partículas, con profundidad controlada por `scroll` de Framer Motion, música por gesto y movimiento reducido. Mantener contenido semántico del servidor, Radio Atlas destacado seguido de seis proyectos y trayectoria agrupada por empresa con todos los logros visibles. Mantener imágenes y controles estables en hover y foco. Conservar el desplazamiento táctil sin pellizco con touch-action. Definir capturas y enlaces localizados en data/projectsData.ts. Revisar [DESIGN.md](DESIGN.md) y las pruebas de axe en Chromium para cambios de interfaz.
 - Verificar ambos idiomas, teclado, foco, audio y mobile. Ejecutar Playwright contra el build en 3100 o PLAYWRIGHT_BASE_URL. Mantener su imagen de CI sincronizada con la versión instalada y auditar el lockfile sin aplicar correcciones automáticas.
 
 ## Documentación y evidencia de cada PR
@@ -96,11 +96,12 @@ npm run test:e2e
 
 ## Skills del proyecto
 
-Las cuatro skills externas se versionan en `skills-lock.json`. Después de `npm ci`, ejecutar `npm run skills:install` desde la raíz al clonar o cuando cambie el lockfile. La CLI verifica los hashes y restaura las carpetas en `.agents/skills/`, ignorada por Git. El build y el despliegue son independientes de este paso.
+Las cinco skills externas se versionan en `skills-lock.json`. Después de `npm ci`, ejecutar `npm run skills:install` desde la raíz al clonar o cuando cambie el lockfile. La CLI verifica los hashes y restaura las carpetas en `.agents/skills/`, ignorada por Git. El build y el despliegue son independientes de este paso.
 
 Revisar la fuente, el commit y los hashes al actualizar dependencias de skills. Mantener las convenciones propias en este documento. Leer el `SKILL.md` correspondiente según la tarea.
 
 - `frontend-design` para diseño visual. Leer `.agents/skills/frontend-design/SKILL.md` completo antes de iniciar un refactor visual relevante y seguir su guía.
+- `ui-taste` de Uizze para refinar jerarquía, estados e interacción según DESIGN.md. Verificar digest y hash al actualizar.
 - `modern-web-guidance` para CSS, navegación y comportamiento del navegador. Consultar la guía del patrón y comprobar la compatibilidad.
 - `vercel-react-best-practices` para componentes de React y Next.js, efectos y rendimiento.
 - `web-design-guidelines` para revisar semántica, accesibilidad, teclado, foco e interacción táctil.

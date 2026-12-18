@@ -25,10 +25,11 @@
     outline: 3px solid theme(colors.lake.mist);
     outline-offset: 4px;
   }
-  a,
-  button,
-  summary {
-    touch-action: manipulation;
+  html,
+  body,
+  dialog,
+  dialog > * {
+    touch-action: pan-x pan-y;
   }
   ::selection {
     @apply bg-lake-peach text-lake-ink;
@@ -44,7 +45,6 @@
     overflow: hidden;
     @apply flex flex-col p-6 pb-14;
     transition:
-      transform 0.24s ease-out,
       border-color 0.22s,
       background-color 0.22s;
   }
@@ -104,18 +104,11 @@
   @media (hover: hover) and (pointer: fine) {
     .contact-card:hover {
       @apply border-lake-peach/80 bg-lake-mist/10;
-      transform: translateY(-4px);
     }
     .contact-card:hover .ridge {
       opacity: 0.85;
       transform: translateY(-3px) scale(1.08);
     }
-    a.contact-card:hover .action svg {
-      transform: translate(2px, -2px);
-    }
-  }
-  a.contact-card:active {
-    transform: scale(0.99);
   }
   @media (prefers-reduced-motion: no-preference) {
     #about.in-view > .about-grid > div {
@@ -230,7 +223,6 @@
     transition:
       color 0.2s,
       background-color 0.2s,
-      transform 0.18s,
       border-color 0.2s;
     font-weight: 700;
   }
@@ -278,8 +270,7 @@
   }
   .action:hover,
   .social:hover,
-  .music-control:hover,
-  summary:hover {
+  .music-control:hover {
     @apply text-lake-mist;
   }
   .copy {
@@ -307,26 +298,10 @@
   .nav-items[aria-current]::after {
     transform: scaleX(1);
   }
-  summary {
-    display: flex;
-    gap: 0.6rem;
-    align-items: center;
-    min-height: 44px;
-    list-style: none;
-  }
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  summary svg,
-  footer .action span,
-  .action svg {
-    transition: transform 0.2s;
-  }
-  details[open] summary svg {
-    transform: rotate(180deg);
-  }
-  details[open] ul {
-    animation: enter 0.23s ease-out;
+  .action:is(:hover, :focus-visible),
+  a.contact-card:is(:hover, :focus-visible) .action {
+    text-decoration: underline;
+    text-underline-offset: 5px;
   }
   .project {
     transition: border-color 0.2s;
@@ -335,33 +310,16 @@
   .project-preview {
     border-radius: 19px 19px 0 0;
   }
-  .project-preview img {
-    transition: transform 0.42s ease-out;
-  }
   .project:focus-within {
     @apply border-lake-mist;
   }
-  .project:focus-within img {
-    transform: scale(1.025);
-  }
   @media (hover: hover) and (pointer: fine) {
     .project:hover {
-      @apply border-lake-mist/70;
-    }
-    .project:hover img {
-      transform: scale(1.025);
-    }
-    .cta:hover,
-    .social:hover,
-    footer .action:hover span {
-      transform: translateY(-3px);
-    }
-    .action:hover svg:last-child {
-      transform: translate(2px, -2px);
+      @apply border-lake-mist;
     }
   }
-  :is(button, .cta, .action, .social):active {
-    transform: scale(0.97);
+  :is(button, .cta, .action, .social, a.contact-card):active {
+    opacity: 0.74;
   }
   @media (min-width: 901px) and (min-aspect-ratio: 2/1) {
     .hero {
@@ -485,15 +443,8 @@
     animation: none !important;
     transition: none !important;
   }
-  .contact-card,
   .contact-card .ridge,
-  .panorama,
-  .project img,
-  .action svg,
-  .cta,
-  .social,
-  button,
-  footer .action span {
+  .panorama {
     transform: none !important;
   }
 }

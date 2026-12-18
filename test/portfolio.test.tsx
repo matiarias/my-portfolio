@@ -7,7 +7,8 @@ import { portfolioContent } from "@/data/portfolioContent";
 import { projects } from "@/data/projectsData";
 vi.mock("next/router", () => ({ useRouter: () => ({ locale: "es" }) }));
 test("every project has bilingual copy", () => {
-  expect(projects).toHaveLength(6);
+  expect(projects).toHaveLength(7);
+  expect(projects.filter((p) => p.featured).map((p) => p.id)).toEqual([7]);
   for (const project of projects)
     for (const content of Object.values(portfolioContent))
       expect(content.projects.items[project.id].description).toBeTruthy();
@@ -16,6 +17,9 @@ test("groups both Santander roles", () => {
   render(<Experience />);
   expect(screen.getAllByRole("heading", { name: /Santander/ })).toHaveLength(1);
   expect(screen.getAllByText("Software Engineer")).toHaveLength(2);
+  expect(screen.getAllByRole("listitem")).toHaveLength(
+    Object.values(portfolioContent.es.experience.items).flatMap((job) => job.highlights).length,
+  );
 });
 test("copy confirmation", async () => {
   const user = userEvent.setup();
