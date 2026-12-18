@@ -1,91 +1,108 @@
 # Matias Arias · Software Engineer
 
-[Ver en español](https://matiasarias.vercel.app/) · [Explore in English](https://matiasarias.vercel.app/en) · [Projects](https://matiasarias.vercel.app/en#projects) · [Contact](https://matiasarias.vercel.app/en#contact)
+[![CI](https://github.com/matiarias/my-portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/matiarias/my-portfolio/actions/workflows/ci.yml)
 
-I build accessible interfaces with React, TypeScript and Next.js, and services with Node.js and NestJS. This bilingual portfolio opens on an illustrated evening at Punta Negra, San Juan, Argentina.
+**[Visit the portfolio in English](https://matiasarias.vercel.app/en) · [Ver en español](https://matiasarias.vercel.app/) · [View projects](https://matiasarias.vercel.app/en#projects) · [Get in touch](https://matiasarias.vercel.app/en#contact)**
 
-![Spanish desktop homepage with the mountains at dusk, music playing and a lit cabin reflected in the lake](docs/screenshots/desktop.jpg)
+I build accessible interfaces with React, TypeScript and Next.js, and services with Node.js and NestJS. This repository contains my bilingual portfolio, set against an illustration of Punta Negra in San Juan, Argentina.
 
-**Try the music control.** The cabin window lights up when playback starts. Pause the track and the reflection fades. Audio is optional and starts only after a user gesture.
+![English desktop homepage with Matias Arias’s introduction beside the Andes and the lake at dusk](docs/screenshots/desktop-en.jpg)
 
-## On mobile
+## Explore the portfolio
 
-| Home                                                               | Navigation                                                                                                                  | Projects                                                                                                   |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| ![Spanish homepage with music paused](docs/screenshots/mobile.jpg) | ![Mobile menu with Inicio highlighted in peach above the other sections and social links](docs/screenshots/mobile-menu.jpg) | ![Single-column project gallery starting with Portfolio interactivo](docs/screenshots/mobile-projects.jpg) |
+- **[About](https://matiasarias.vercel.app/en#about)** covers my approach to frontend architecture, accessibility and testing. The Interactive Portfolio case study shows how I use AI agents and verify their work.
+- **[Experience](https://matiasarias.vercel.app/en#experience)** groups roles by employer. Every achievement is present in the initial HTML, even with JavaScript disabled.
+- **[Projects](https://matiasarias.vercel.app/en#projects)** brings together seven demos and their source code. [Radio Atlas](https://radio-atlas-mu.vercel.app/en) lets you explore cities across the Americas while listening to a local FM station. [Browse its source](https://github.com/matiarias/radio-atlas).
+- **[Contact](https://matiasarias.vercel.app/en#contact)** provides separate actions to write an email or copy the address, with feedback for screen readers.
 
-Switch between English and Spanish without losing the section link. The mobile menu highlights the current section in peach, locks background scrolling and supports touch, keyboard navigation and Escape. Framer Motion adds depth to the mountain scene as you scroll. Reduced motion disables parallax and animated transitions. The main content is available without JavaScript.
+![Radio Atlas featured above Interactive Portfolio and Videoclub App on desktop](docs/screenshots/desktop-projects-en.jpg)
 
-## Explore the work
+### On a phone
 
-- [About](https://matiasarias.vercel.app/en#about) covers frontend architecture, accessibility, testing and how I work with AI agents.
-- [Experience](https://matiasarias.vercel.app/en#experience) groups roles by company. Expand each period to see more achievements.
-- [Projects](https://matiasarias.vercel.app/en#projects) includes six demos with source links, starting with [Interactive Portfolio](https://github.com/matiarias/portfolio-experimental).
-- [Contact](https://matiasarias.vercel.app/en#contact) offers direct email, a copy button with accessible feedback, LinkedIn and GitHub.
+| Home                                                                                                   | Navigation                                                                          | Projects                                                                                     |
+| ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| ![English introduction with the mountain landscape and audio controls](docs/screenshots/mobile-en.jpg) | ![Spanish navigation drawer with Inicio selected](docs/screenshots/mobile-menu.jpg) | ![Radio Atlas in the single-column English gallery](docs/screenshots/mobile-projects-en.jpg) |
+
+Switch languages mid-page to keep the current section. The navigation drawer highlights your location and scrolls independently. Close it with Escape, the close button, the backdrop or a section link.
 
 <details>
-<summary>More screenshots · About, experience, projects and contact</summary>
+<summary>More screenshots in English and Spanish</summary>
 
-![Architecture, accessibility and working with AI agents](docs/screenshots/desktop-about.jpg)
-![Expandable roles grouped by employer](docs/screenshots/desktop-experience.jpg)
-![Desktop project gallery with links to demos and code](docs/screenshots/desktop-projects.jpg)
-![Desktop contact cards](docs/screenshots/desktop-contact.jpg)
-
-[View the mobile contact cards](docs/screenshots/mobile-contact.jpg)
+| Section    | Desktop                                                                                                    | Mobile                                                                                                      |
+| ---------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Inicio     | [Español](docs/screenshots/desktop.jpg)                                                                    | [Español](docs/screenshots/mobile.jpg)                                                                      |
+| About      | [Overview](docs/screenshots/desktop-about.jpg)                                                             | —                                                                                                           |
+| Experience | [English](docs/screenshots/desktop-experience-en.jpg) · [Español](docs/screenshots/desktop-experience.jpg) | [English](docs/screenshots/experience-mobile-en.jpg) · [Español](docs/screenshots/experience-mobile-es.jpg) |
+| Proyectos  | [Español](docs/screenshots/desktop-projects.jpg)                                                           | [Español](docs/screenshots/mobile-projects.jpg)                                                             |
+| Contact    | [Desktop cards](docs/screenshots/desktop-contact.jpg)                                                      | [Mobile cards](docs/screenshots/mobile-contact.jpg)                                                         |
 
 </details>
 
+## How it works
+
+**Rendering and languages.** Next.js 16 Pages Router statically generates the React 19 page in Spanish at `/` and English at `/en`. Automatic locale detection is off. Legacy `/es` links remain usable with `/` as their canonical URL. The page sets the document language, alternate links, Open Graph and X cards, and structured data for the profile and projects.
+
+**Landscape and sound.** Try the play button and watch the cabin window. The SVG light follows actual playback, so pausing the track fades the reflection. Audio starts only after a gesture. Framer Motion adds depth as you scroll. Reduced motion disables parallax and animated transitions.
+
+**Interaction.** Tailwind CSS 3 defines the palette and spacing. Sora and Lato are served locally. Links use underlines and visible keyboard focus while project images stay still. Touch scrolling is enabled, but pinch zoom is restricted where the browser honors `touch-action`. This can limit magnification for low-vision users.
+
 ## Run locally
 
-Use Node.js 24 and npm. From the repository root, run
+Use Node.js 24 or later and npm. The repository pins the development version in [.nvmrc](.nvmrc).
 
-```bash
+```sh
+git clone https://github.com/matiarias/my-portfolio.git
+cd my-portfolio
 npm ci
 npm run dev
 ```
 
-Open [Spanish](http://localhost:3000/) by default or [English](http://localhost:3000/en). Existing `/es` links still work, with `/` as the canonical Spanish URL. The site uses Next.js 16 Pages Router, React 19, TypeScript, Tailwind CSS 3, Framer Motion and locally hosted Sora and Lato fonts.
+Open [Spanish](http://localhost:3000/) or [English](http://localhost:3000/en). To preview the production build, run `npm run build` followed by `npm start`.
 
-## Find your way around
+## Verify a change
 
-| Change                                       | Where to look                                                                      |
-| -------------------------------------------- | ---------------------------------------------------------------------------------- |
-| English and Spanish copy, navigation and SEO | [Portfolio content](data/portfolioContent.ts) and [page metadata](pages/index.tsx) |
-| Projects, jobs and contact links             | [Shared data](data/)                                                               |
-| Sections and the cabin lighting              | [Components](components/) and [landscape SVG](components/Landscape.tsx)            |
-| Punta Negra colors, motion and layout        | [Tailwind tokens](tailwind.config.ts) and [global styles](styles/globals.css)      |
-| Keyboard, audio and responsive behavior      | [Component tests](test/) and [browser tests](e2e/)                                 |
+Run these commands from the repository root. Install the Playwright browsers once and repeat after Playwright upgrades.
 
-The [mountain favicon](public/favicon.svg) pairs the peaks of an M with the setting sun. Its [180 × 180 PNG](public/favicon.png) also serves as the Apple touch icon.
-
-The two WebP sizes use the same 2:1 framing so the SVG lights line up with the cabin. Refresh the English and Spanish social cards and the [repository screenshots](docs/screenshots/) when the design changes.
-
-## Verify changes
-
-```bash
+```sh
+npx playwright install chromium firefox webkit
 npm run format:check
 npm run lint
 npm run typecheck
 npm test
 npm run build
-npx playwright install chromium firefox webkit
 npm run test:e2e
+npm audit --package-lock-only --include=dev --audit-level=high
 ```
 
-Playwright runs against the production build on port 3100. Set `PLAYWRIGHT_BASE_URL` to test a preview. Use `npm run test:watch` during development and `npm run format` to apply Prettier.
+| Task                   | What to expect                                                                                                                                                                                                                               |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit tests             | Vitest covers bilingual content, experience, clipboard feedback and branch rules. Use `npm run test:watch` while editing.                                                                                                                    |
+| Browser tests          | Playwright starts the production server on port 3100. Set `PLAYWRIGHT_PORT` for a different port or `PLAYWRIGHT_BASE_URL` for an existing preview.                                                                                           |
+| Accessibility          | Chromium runs axe-core in both languages at desktop and mobile widths. Check focus, keyboard navigation, touch gestures, audio and reduced motion manually too.                                                                              |
+| Continuous integration | [GitHub Actions](.github/workflows/ci.yml) runs on pushes and pull requests. Its separate audit includes development dependencies and fails on high or critical findings. Keep the browser image aligned with the locked Playwright version. |
 
-Husky formats staged files on commit and checks project formatting before push. [GitHub Actions](.github/workflows/ci.yml) runs the checks on pushes and pull requests. A separate lockfile audit includes development dependencies and blocks high or critical findings.
+## Maintain the site
 
-Review [README.md](README.md) and [AGENTS.md](AGENTS.md) before every commit and push. Update them as needed. Complete the [pull request template](.github/pull_request_template.md) with evidence, documentation and desktop and mobile screenshots for visual changes.
+| Change                 | Files and conventions                                                                                                                                                                                                |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Copy and translation   | Edit both locales in [portfolioContent.ts](data/portfolioContent.ts). [usePortfolioContent](hooks/usePortfolioContent.ts) reads the router locale.                                                                   |
+| Projects               | Add a stable ID, assets, technologies and links in [projectsData.ts](data/projectsData.ts). Match the ID in both translations. Keep existing anchors intact and flag demos that accept a locale suffix.              |
+| Experience and contact | Update [role data](data/experienceData.ts) and [contact links](data/contactLinks.ts). Keep translated dates and achievements in the content file.                                                                    |
+| Visual design          | Start with [DESIGN.md](DESIGN.md), [Tailwind tokens](tailwind.config.ts) and [global styles](styles/globals.css). Preserve the landscape’s 2:1 framing so [the cabin lights](components/Landscape.tsx) stay aligned. |
+| Search and sharing     | Keep [page metadata](pages/index.tsx), [document language](pages/_document.tsx), [robots.txt](public/robots.txt) and [sitemap.xml](public/sitemap.xml) consistent.                                                   |
 
-[LinkedIn](https://www.linkedin.com/in/matiasarias27) · [GitHub](https://github.com/matiarias) · [Email](mailto:maticarlosarias@gmail.com)
+After changing the illustration or social copy, run `npm run cards` with Chromium installed. Inspect both 1200 × 630 images in [Spanish](public/assets/andes-social-es.jpg) and [English](public/assets/andes-social.jpg). Refresh [screenshots](docs/screenshots/) affected by the change.
 
-## Project skills
+### Git workflow
 
-After `npm ci`, run this once per clone if you use Codex, and again whenever [skills-lock.json](skills-lock.json) changes.
+`npm ci` installs Husky through [the prepare script](scripts/prepare-hooks.mjs). Branch names are checked at creation, commit and push. Use `main` or a descriptive name beginning with `feat/`, `fix/`, `refactor/`, `chore/`, `docs/`, `test/`, `ci/` or `codex/`. On Windows, install Git for Windows with its bundled shell.
 
-```sh
-npm run skills:install
-```
+Staged files are formatted on commit. The push hook checks formatting across the repository. Run `npm run format` to apply Prettier. Review this README and [AGENTS.md](AGENTS.md) before committing and pushing. Use the [pull request template](.github/pull_request_template.md) with current CI results, screenshots, limitations and rollback steps.
 
-This restores the four external guides to `.agents/skills/` from pinned commits and verifies their hashes. Git ignores the installed files. Keep project conventions in [AGENTS.md](AGENTS.md), since restoring skills can replace local edits. The site builds and runs without downloading the guides.
+### Optional Codex setup
+
+After `npm ci`, run `npm run skills:install` once per clone and whenever [skills-lock.json](skills-lock.json) changes. The CLI verifies five pinned guides, including UI Taste by Uizze, and restores them to the ignored `.agents/skills/` directory. Keep project-specific instructions in [AGENTS.md](AGENTS.md). The site builds independently of these guides.
+
+## Contact
+
+[LinkedIn](https://www.linkedin.com/in/matiasarias27) · [GitHub](https://github.com/matiarias) · [maticarlosarias@gmail.com](mailto:maticarlosarias@gmail.com)

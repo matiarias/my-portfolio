@@ -1,4 +1,3 @@
-import { BsChevronDown } from "react-icons/bs";
 import TitleSections from "@/components/TitleSections";
 import { workExperience } from "@/data/experienceData";
 import { usePortfolioContent } from "@/hooks/usePortfolioContent";
@@ -20,7 +19,6 @@ export default function Experience() {
             <h3 className="text-2xl md:text-3xl">{company}</h3>
             {jobs.map((job) => {
               const { position, startDate, endDate, highlights } = experience.items[job.id];
-              const visible = 2;
               return (
                 <div
                   key={job.id}
@@ -34,23 +32,10 @@ export default function Experience() {
                   </div>
                   <div>
                     <ul className="copy list-disc pl-5 space-y-3 marker:text-lake-mist">
-                      {highlights.slice(0, visible).map((h) => (
+                      {highlights.map((h) => (
                         <li key={h}>{h}</li>
                       ))}
                     </ul>
-                    {highlights.length > visible && (
-                      <details className="mt-2">
-                        <summary className="cursor-pointer w-fit py-3 font-bold text-lake-peach">
-                          {experience.more} ({highlights.length - visible}){" "}
-                          <BsChevronDown aria-hidden />
-                        </summary>
-                        <ul className="copy list-disc pl-5 space-y-3">
-                          {highlights.slice(visible).map((h) => (
-                            <li key={h}>{h}</li>
-                          ))}
-                        </ul>
-                      </details>
-                    )}
                     <p className="mt-4 text-lake-muted text-sm leading-6">
                       {job.skills.map((s) => s.skillJob).join(" · ")}
                     </p>

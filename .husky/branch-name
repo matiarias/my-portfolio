@@ -1,0 +1,5 @@
+case "$1" in
+  main|codex/?*|feat/?*|fix/?*|refactor/?*|chore/?*|docs/?*|test/?*|ci/?*) exit 0 ;;
+  *) printf 'Rama inválida: %s. Usá codex/, feat/, fix/, refactor/, chore/, docs/, test/ o ci/ y una descripción.\n' "$1" >&2
+     exit 1 ;;
+esac

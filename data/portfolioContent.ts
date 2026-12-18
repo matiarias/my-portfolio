@@ -3,11 +3,12 @@ import type { PortfolioContent, PortfolioLocale } from "@/types";
 export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
   en: {
     metadata: {
-      title: "Matias Arias | Software Engineer — React, TypeScript, Next.js, Node.js & NestJS",
+      title: "Matias Arias | Software Engineer — React, TypeScript, & Next.js",
       description:
-        "Software Engineer specializing in frontend, accessibility and AI-assisted development with React, TypeScript, Next.js, Node.js and NestJS.",
-      keywords:
-        "Software Engineer, frontend, React, TypeScript, Node.js, NestJS, Next.js, accessibility, WCAG, BFF development, agentic development, MCP, GitHub Copilot, OpenCode, Devin, Claude Code, Codex, banking products, investment products",
+        "Explore Radio Atlas and my accessible React, TypeScript and Next.js interfaces. I build services with Node.js and NestJS and use AI agents in my workflow.",
+      cardLine: "Accessible interfaces and AI agents",
+      imageAlt:
+        "Matias Arias | Software Engineer. Accessible interfaces and AI agents. The Andes at dusk in San Juan, Argentina.",
     },
     navigation: {
       primaryLabel: "Primary navigation",
@@ -115,13 +116,17 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
           ],
         },
       },
-      more: "More achievements",
     },
     projects: {
       title: "Projects",
       githubLabel: "GitHub",
       deployLabel: "View project",
       items: {
+        "7": {
+          title: "Radio Atlas",
+          description:
+            "Explore cities across the Americas and tune in to local FM stations. Keep listening as you move around the map.",
+        },
         "1": {
           title: "Interactive Portfolio",
           description:
@@ -174,11 +179,12 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
   },
   es: {
     metadata: {
-      title: "Matias Arias | Software Engineer — React, TypeScript, Next.js, Node.js y NestJS",
+      title: "Matias Arias | Software Engineer — React, TypeScript y Next.js",
       description:
-        "Software Engineer especializado en frontend, accesibilidad y desarrollo con agentes de IA. Trabajo con React, TypeScript, Next.js, Node.js y NestJS.",
-      keywords:
-        "Software Engineer, frontend, React, TypeScript, Node.js, NestJS, Next.js, accesibilidad web, WCAG, desarrollo BFF, desarrollo asistido por agentes, MCP, GitHub Copilot, OpenCode, Devin, Claude Code, Codex, productos bancarios, productos de inversión",
+        "Conocé Radio Atlas y mi trabajo en frontend con React, TypeScript y Next.js. Desarrollo interfaces accesibles y servicios con Node.js, NestJS y agentes de IA.",
+      cardLine: "Interfaces accesibles y agentes de IA",
+      imageAlt:
+        "Matias Arias | Software Engineer. Interfaces accesibles y agentes de IA. Los Andes al atardecer en San Juan, Argentina.",
     },
     navigation: {
       primaryLabel: "Navegación principal",
@@ -286,13 +292,17 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
           ],
         },
       },
-      more: "Ver más logros",
     },
     projects: {
       title: "Proyectos",
       githubLabel: "GitHub",
       deployLabel: "Ver proyecto",
       items: {
+        "7": {
+          title: "Radio Atlas",
+          description:
+            "Explorá ciudades de América en el mapa y escuchá sus radios FM. Podés seguir viajando sin interrumpir la emisora que elegiste.",
+        },
         "1": {
           title: "Portfolio interactivo",
           description:

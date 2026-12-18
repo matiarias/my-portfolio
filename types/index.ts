@@ -5,6 +5,7 @@ export interface ProjectTechnology {
 
 export interface ProjectLink {
   url: string;
+  localized?: boolean;
 }
 
 export interface ProjectLinks {
@@ -14,7 +15,8 @@ export interface ProjectLinks {
 
 export interface Project {
   id: number;
-  image: string;
+  image: string | Record<PortfolioLocale, string>;
+  featured?: boolean;
   mobileImage?: string;
   technologies: ProjectTechnology[];
   links: ProjectLinks;
@@ -40,8 +42,9 @@ export type PortfolioLocale = "en" | "es";
 export interface PortfolioContent {
   metadata: {
     title: string;
+    imageAlt: string;
+    cardLine: string;
     description: string;
-    keywords: string;
   };
   navigation: {
     skip: string;
@@ -66,7 +69,6 @@ export interface PortfolioContent {
     highlights: Array<{ title: string; description: string }>;
   };
   experience: {
-    more: string;
     title: string;
     items: Record<
       number,
