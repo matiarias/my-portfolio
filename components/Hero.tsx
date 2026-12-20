@@ -1,14 +1,22 @@
-import { contactLinks } from "@/data/contactLinks";
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { scroll } from "framer-motion";
-import { BsGithub, BsLinkedin, BsArrowDown, BsArrowUpRight } from "react-icons/bs";
+import { useRouter } from "next/router";
+import { BsArrowDown, BsArrowUpRight, BsEnvelope, BsGithub, BsLinkedin } from "react-icons/bs";
+
 import Landscape from "@/components/Landscape";
-import MusicBar from "@/components/MusicBar";
+import PlayerDeck from "@/components/PlayerDeck";
+import { contactLinks } from "@/data/contactLinks";
+import { useAudio } from "@/hooks/useAudio";
+import { useLocalTime } from "@/hooks/useLocalTime";
 import { usePortfolioContent } from "@/hooks/usePortfolioContent";
+
 export default function Hero() {
   const { hero, social, role } = usePortfolioContent();
-  const [playing, setPlaying] = useState(false);
+  const { playing } = useAudio();
+  const locale = useRouter().locale === "en" ? "en" : "es";
+  const localTime = useLocalTime(locale);
   const target = useRef<HTMLElement>(null);
+
   useEffect(() => {
     const hero = target.current;
     if (!hero) return;
@@ -32,32 +40,63 @@ export default function Hero() {
       media.removeEventListener("change", sync);
     };
   }, []);
+
   return (
     <section id="home" tabIndex={-1} ref={target} className="hero">
       <Landscape playing={playing} />
       <div className="section-shell relative hero-copy">
-        <p className="place">{hero.location}</p>
+        <div className="hero-topline">
+          <p className="place">{hero.location}</p>
+          {localTime && (
+            <p className="hero-time">
+              <span aria-hidden="true">·</span>
+              <span className="sr-only">{hero.localTimeLabel}: </span>
+              <span>{localTime}</span>
+            </p>
+          )}
+          <p className="availability">
+            <span className="availability-dot" aria-hidden="true" />
+            {hero.availability}
+          </p>
+        </div>
+
         <h1>Matias Arias</h1>
         <p className="role">{role}</p>
         <p className="intro">{hero.description}</p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
+
+        <div className="hero-actions">
           <a className="cta" href="#experience">
-            {hero.work} <BsArrowDown aria-hidden />
+            {hero.work} <BsArrowDown aria-hidden="true" />
           </a>
           <a className="action" href="#contact">
-            {hero.contactCta} <BsArrowUpRight aria-hidden />
+            {hero.contactCta} <BsArrowUpRight aria-hidden="true" />
           </a>
         </div>
-        <div className="mt-7 flex items-center gap-4">
-          <a className="social" href={contactLinks.github} aria-label={social.github}>
-            <BsGithub />
+
+        <div className="hero-console">
+          <a
+            className="social"
+            href={contactLinks.github}
+            aria-label={social.github}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <BsGithub aria-hidden="true" />
           </a>
-          <a className="social" href={contactLinks.linkedin} aria-label={social.linkedin}>
-            <BsLinkedin />
+          <a
+            className="social"
+            href={contactLinks.linkedin}
+            aria-label={social.linkedin}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <BsLinkedin aria-hidden="true" />
           </a>
-          <div className="border-l border-lake-muted/25 pl-5">
-            <MusicBar isPlaying={playing} onChange={setPlaying} />
-          </div>
+          <a className="social" href={contactLinks.email} aria-label={social.email}>
+            <BsEnvelope aria-hidden="true" />
+          </a>
+          <span className="hero-console-rule" aria-hidden="true" />
+          <PlayerDeck />
         </div>
       </div>
     </section>

@@ -17,6 +17,7 @@ Portfolio personal de una sola página de **Matias Arias**, Software Engineer es
 | UI         | React 19, TypeScript 5             |
 | Estilos    | Tailwind CSS 3                     |
 | Animación  | Framer Motion                      |
+| Audio      | `<audio>` nativo + Web Audio API   |
 | Tipografía | Sora y Lato locales con Fontsource |
 | Contacto   | Email, LinkedIn y GitHub           |
 | Iconos     | react-icons                        |
@@ -40,6 +41,8 @@ styles/globals.css     Tailwind global y componentes visuales comunes
 - Mantener los tipos simples. Los datos estructurales de experiencia viven en `data/experienceData.ts`; sus roles, fechas y highlights localizados están en `data/portfolioContent.ts`.
 - El contenido visible está en `data/portfolioContent.ts`, con locales `en` y `es`; los datos estructurales compartidos (assets, links y tecnologías) se mantienen en `data/`.
 - No usar Zustand para el idioma. `usePortfolioContent` obtiene el idioma actual desde el router de Next.js.
+- El audio vive en un único `<audio>` dentro de `AudioProvider` (montado en `pages/_app.tsx`) para sobrevivir cambios de idioma. `useAudio` expone `playing`, `error`, `toggle` y la referencia al elemento; `PlayerDeck` (hero) y `PlayerChip` (navbar y drawer) comparten ese estado. El analizador RMS escribe `--audio-level` en `documentElement` con intervalo acotado y fallback CSS; si `prefers-reduced-motion` está activo no se crea el grafo. Limpiar `--audio-level` al pausar, fallar o desmontar.
+- `useLocalTime` muestra la hora de San Juan (UTC−3) solo tras montar para evitar desajustes de hidratación; `useScrollProgress` alimenta la cordillera de progreso del navbar.
 - No existe pantalla de carga, sección Skills ni imagen de perfil en About.
 - El CV es la fuente de verdad para contenido profesional y herramientas; no inventar experiencia, métricas ni tecnologías.
 
@@ -50,18 +53,21 @@ styles/globals.css     Tailwind global y componentes visuales comunes
 - Mantener la densidad actual de secciones: `py-10` en mobile y `md:py-14` en desktop. No duplicar márgenes verticales entre secciones sin un motivo de contenido.
 - Los títulos de sección no usan labels decorativos como `Signal / …`.
 - Todo control interactivo debe tener etiqueta accesible, `focus-visible` y soporte para `prefers-reduced-motion`.
-- La navegación móvil usa un panel lateral azul tinta con fondo translúcido. Cuando está abierto, el documento se bloquea con `body` fijo para evitar scroll de fondo; el drawer usa `100dvh` y es su propia región desplazable. Resaltar el enlace activo mediante `aria-current="location"`, borde lateral, fondo durazno tenue y negrita. Conservar cierre por overlay, Escape, botón y links internos.
-- La grilla de Experience no debe usar un fondo o borde de contenedor que produzca celdas vacías; cada card posee su propio borde y superficie.
-
-- Conservar el encuadre 2:1 de los WebP y las coordenadas de luz del refugio en el SVG. La luz depende de la reproducción real. Al cambiar la portada o el texto social, regenerar las tarjetas en ambos idiomas con npm run cards. Mantener robots.txt y sitemap.xml alineados con las URL canónicas.
-- Mantener independientes los controles de envío y copia de email. Usar enlaces reales para LinkedIn y GitHub.
+- El navbar combina el isotipo (`favicon.svg`) con el wordmark «Matias Arias», pasa de transparente a superficie con blur al hacer scroll y muestra el chip del reproductor y el progreso de cordillera. El selector de idioma (`.lang-switch`) comparte altura de 44 px, borde, superficie y tipografía con `.player-chip`; cada opción mide 44 × 44 px y la activa se marca con durazno y una pequeña cresta. No agrandar el contenedor del selector. El drawer móvil usa un `<dialog>` modal con panel lateral azul tinta translúcido, `100dvh` y scroll propio. Cuando está abierto, el documento se bloquea con `body` fijo. Resaltar el enlace activo mediante `aria-current="location"`, borde lateral, fondo durazno tenue y negrita. Conservar cierre por overlay, Escape, botón y links internos; al cerrar sin navegar devolver el foco al disparador, y al navegar por un link enfocar la sección destino.
+- Experience es una timeline agrupada por empresa y rol con rail de fechas y chips de tecnologías; cada rol conserva su lista de logros visible. No envolver la grilla en un contenedor que produzca celdas vacías.
+- Proyectos destaca a Interactive Portfolio como portada tipo funda de disco y muestra los seis restantes en grilla de tres columnas (dos desde `md`, una en móvil) con un toggle Grilla/Lista (`role="group"`, `aria-pressed`). La vista lista omite imágenes y conserva las anclas `#project-N` y el foco programático.
+- About usa una entradilla editorial, ficha de datos en `<dl>`, logros numerados y el bloque de agentes de IA con chips de herramientas y pasos numerados.
+- Contact es una postal única (`.postcard`) con el email como protagonista, acciones independientes de escribir y copiar, filas de LinkedIn/GitHub y un único horizonte de cordillera decorativo.
+- `Reveal` solo aplica la clase `.reveal` tras comprobar el layout y cuando el elemento está fuera del primer viewport; sin JS o con movimiento reducido todo el contenido queda visible. `html.js` lo agrega `_document` antes de pintar.
+- Conservar el encuadre 2:1 de los WebP y las coordenadas de luz del refugio en el SVG. La luz de la cabaña respira y responde al nivel RMS real del audio con fallback CSS; pausar, fallar o reducir movimiento la apaga. No agregar partículas. Al cambiar la portada o el texto social, regenerar las tarjetas en ambos idiomas con `npm run cards`. Mantener `robots.txt` y `sitemap.xml` alineados con las URL canónicas.
+- Mantener independientes los controles de envío y copia de email, con confirmación y error anunciados por `role="status"`. Usar enlaces reales para LinkedIn y GitHub.
 
 ## Contenido y metadatos
 
 - Hero: Software Engineer, React, TypeScript, Next.js, Node.js, NestJS y agentic development como propuesta principal. Santander y banking aparecen como evidencia dentro de Experience, no como posicionamiento principal.
 - El portfolio usa i18n nativo del Pages Router: español por defecto en `/` e inglés en `/en`, sin detección automática. Mantener los enlaces antiguos de `/es` con la URL canónica `/`, sin redirección adicional. Mantener los metadatos, `html[lang]`, canonical y alternates en ambos idiomas.
 - Mantener el favicon de la cordillera en `public/favicon.svg` y su versión PNG de 180 × 180 para iOS y navegadores sin soporte SVG.
-- El selector `EN | ES` se ubica en el extremo derecho del navbar y debe preservar la sección hash actual al cambiar idioma.
+- El selector `EN | ES` se ubica en el extremo derecho del navbar en desktop y dentro del drawer en móvil; ambos deben preservar la sección hash actual al cambiar idioma y el reproductor conserva su estado.
 - About puede incluir: GitHub Copilot, OpenCode, Devin, Claude Code y Codex. No añadir Cursor sin una fuente actualizada que lo respalde.
 - Mantener título, description, Open Graph y Twitter de `pages/index.tsx` alineados con el Hero.
 - El email público único es `maticarlosarias@gmail.com`.
@@ -84,8 +90,8 @@ npm run test:e2e
 
 - Revisar README.md y AGENTS.md antes de cada commit y push. Actualizarlos siempre que cambien comandos, convenciones, arquitectura, interfaz, dependencias relevantes o flujos de uso.
 - Instalar con npm ci. Husky valida ramas al crearlas, en el commit y en el destino del push. Usar main o una descripción con prefijo feat/, fix/, refactor/, chore/, docs/, test/, ci/ o codex/. Conservar lint-staged al confirmar y format:check antes del push. Para aplicar Prettier a todo el repositorio usar npm run format.
-- Conservar la portada ilustrada de San Juan sin partículas, con profundidad controlada por `scroll` de Framer Motion, música por gesto y movimiento reducido. Mantener contenido semántico del servidor, Radio Atlas destacado seguido de seis proyectos y trayectoria agrupada por empresa con todos los logros visibles. Mantener imágenes y controles estables en hover y foco. Conservar el desplazamiento táctil sin pellizco con touch-action. Definir capturas y enlaces localizados en data/projectsData.ts. Revisar [DESIGN.md](DESIGN.md) y las pruebas de axe en Chromium para cambios de interfaz.
-- Verificar ambos idiomas, teclado, foco, audio y mobile. Ejecutar Playwright contra el build en 3100 o PLAYWRIGHT_BASE_URL. Mantener su imagen de CI sincronizada con la versión instalada y auditar el lockfile sin aplicar correcciones automáticas.
+- Conservar la portada ilustrada de San Juan sin partículas, con profundidad controlada por `scroll` de Framer Motion, música por gesto y movimiento reducido. Mantener contenido semántico del servidor, Radio Atlas destacado seguido de seis proyectos en grilla o lista, trayectoria agrupada por empresa con todos los logros visibles y postal de contacto única. Mantener imágenes y controles estables en hover y foco. No bloquear el zoom con pellizco: usar `touch-action: manipulation` solo en controles, no en `html`/`body`. Definir capturas y enlaces localizados en `data/projectsData.ts`. Revisar [DESIGN.md](DESIGN.md) y las pruebas de axe en Chromium (grilla y lista, desktop y móvil) para cambios de interfaz.
+- Verificar ambos idiomas, teclado, foco, audio, estados de copiado/error y mobile. Ejecutar Playwright contra el build en 3100 o `PLAYWRIGHT_BASE_URL`. Mantener su imagen de CI sincronizada con la versión instalada y auditar el lockfile sin aplicar correcciones automáticas.
 
 ## Documentación y evidencia de cada PR
 

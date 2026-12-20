@@ -28,5 +28,21 @@ for (const locale of ["es", "en"]) {
       });
       expect.soft(issues).toEqual([]);
     }
+
+    await page.getByRole("button", { name: locale === "es" ? "Lista" : "List" }).click();
+    await expect(page.locator("#projects article")).toHaveCount(7);
+    await expect(page.locator("#projects img")).toHaveCount(0);
+    for (const width of [1360, 390]) {
+      await page.setViewportSize({ width, height: 850 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      const issues = await page.evaluate(async () => {
+        const engine: typeof axe = Reflect.get(window, "axe");
+        const report = await engine.run({
+          runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+        });
+        return report.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]);
+      });
+      expect.soft(issues).toEqual([]);
+    }
   });
 }

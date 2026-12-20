@@ -1,6 +1,7 @@
 import TitleSections from "@/components/TitleSections";
 import { workExperience } from "@/data/experienceData";
 import { usePortfolioContent } from "@/hooks/usePortfolioContent";
+
 const companies = new Map<string, typeof workExperience>();
 for (const job of workExperience) {
   const jobs = companies.get(job.company);
@@ -8,41 +9,54 @@ for (const job of workExperience) {
   else companies.set(job.company, [job]);
 }
 const groupedJobs = Array.from(companies);
+
 export default function Experience() {
   const { experience } = usePortfolioContent();
+
   return (
     <section tabIndex={-1} className="section-shell" id="experience">
       <TitleSections title={experience.title} />
-      <div className="space-y-6">
+
+      <div className="timeline">
         {groupedJobs.map(([company, jobs]) => (
-          <article className="panel p-6 md:p-9" key={company}>
-            <h3 className="text-2xl md:text-3xl">{company}</h3>
-            {jobs.map((job) => {
-              const { position, startDate, endDate, highlights } = experience.items[job.id];
-              return (
-                <div
-                  key={job.id}
-                  className="mt-6 grid gap-4 border-t border-lake-muted/15 pt-6 md:grid-cols-[1fr_2.5fr]"
-                >
-                  <div>
-                    <h4 className="subtitle">{position}</h4>
-                    <p className="text-sm tracking-wider text-lake-muted">
-                      {startDate} – {endDate}
-                    </p>
-                  </div>
-                  <div>
-                    <ul className="copy list-disc pl-5 space-y-3 marker:text-lake-mist">
-                      {highlights.map((h) => (
-                        <li key={h}>{h}</li>
+          <article className="timeline-company" key={company}>
+            <div className="timeline-company-head">
+              <span className="timeline-node" aria-hidden="true" />
+              <h3>{company}</h3>
+            </div>
+
+            <div className="timeline-roles">
+              {jobs.map((job) => {
+                const { position, startDate, endDate, highlights } = experience.items[job.id];
+
+                return (
+                  <div className="timeline-role" key={job.id}>
+                    <div className="timeline-role-head">
+                      <h4 className="subtitle">{position}</h4>
+                      <p className="timeline-dates">
+                        <span>{startDate}</span>
+                        <span aria-hidden="true">–</span>
+                        <span>{endDate}</span>
+                      </p>
+                    </div>
+
+                    <ul className="highlights">
+                      {highlights.map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
                       ))}
                     </ul>
-                    <p className="mt-4 text-lake-muted text-sm leading-6">
-                      {job.skills.map((s) => s.skillJob).join(" · ")}
-                    </p>
+
+                    <ul className="chips" aria-label={experience.technologiesLabel}>
+                      {job.skills.map((skill) => (
+                        <li className="chip" key={skill.id}>
+                          {skill.skillJob}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </article>
         ))}
       </div>
