@@ -113,6 +113,33 @@ test("playback errors are announced and reset the controls", async () => {
   expect(document.documentElement.style.getPropertyValue("--audio-level")).toBe("0");
 });
 
+test("deck ridge follows playback progress", () => {
+  const { container } = render(
+    <AudioProvider>
+      <PlayerDeck />
+    </AudioProvider>,
+  );
+  const audio = container.querySelector("audio")!;
+  const clip = container.querySelector("#player-ridge-clip rect")!;
+
+  Object.defineProperty(audio, "duration", { configurable: true, value: 200 });
+  Object.defineProperty(audio, "currentTime", {
+    configurable: true,
+    writable: true,
+    value: 50,
+  });
+  audio.dispatchEvent(new Event("timeupdate"));
+  expect(clip).toHaveAttribute("width", "60");
+
+  audio.currentTime = 200;
+  audio.dispatchEvent(new Event("timeupdate"));
+  expect(clip).toHaveAttribute("width", "240");
+
+  audio.currentTime = 0;
+  audio.dispatchEvent(new Event("emptied"));
+  expect(clip).toHaveAttribute("width", "0");
+});
+
 test("audio events update the shared playing state", () => {
   const { container } = render(
     <AudioProvider>
