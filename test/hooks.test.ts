@@ -12,7 +12,23 @@ const shell =
       )
     : "sh";
 function hook(name: string, args: string[], input = "") {
-  const result = spawnSync(shell, [".husky/" + name, ...args], { input, encoding: "utf8" });
+  // On POSIX, pipe through printf so hooks that exit before reading stdin
+  // (for example `reference-transaction committed`) do not surface EPIPE from spawnSync.
+  const result =
+    process.platform === "win32"
+      ? spawnSync(shell, [".husky/" + name, ...args], { input, encoding: "utf8" })
+      : spawnSync(
+          shell,
+          [
+            "-c",
+            'name="$1"; input="$2"; shift 2; printf "%s" "$input" | sh ".husky/$name" "$@"',
+            "sh",
+            name,
+            input,
+            ...args,
+          ],
+          { encoding: "utf8" },
+        );
   if (result.error) throw result.error;
   return result.status;
 }
