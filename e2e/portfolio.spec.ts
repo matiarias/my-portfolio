@@ -221,12 +221,12 @@ test("player deck ridge follows playback progress", async ({ page }) => {
   });
   await expect.poll(async () => Number(await clip.getAttribute("width"))).toBeGreaterThan(100);
   await expect.poll(async () => Number(await clip.getAttribute("width"))).toBeLessThan(140);
+  await page.locator(".player-deck .player-toggle").click();
+  await expect(page.locator("audio")).toHaveJSProperty("paused", true);
   await page.evaluate(() => {
     document.querySelector("audio")!.currentTime = 0;
   });
   await expect.poll(async () => Number(await clip.getAttribute("width"))).toBeLessThan(1);
-  await page.locator(".player-deck .player-toggle").click();
-  await expect(page.locator("audio")).toHaveJSProperty("paused", true);
 });
 
 test("music load failure is announced", async ({ page }) => {
