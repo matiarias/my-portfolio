@@ -91,7 +91,7 @@ Regla de oro: **la esencia no se negocia**. Ver invariantes en 3.2.
 - [x] T7.3 README, DESIGN, AGENTS, CLAUDE
 - [x] T7.4 Capturas desktop/mobile ES/EN
 - [x] T7.5 Formato, lint, typecheck, test, build, e2e, audit
-- [ ] T7.6 PR con plantilla, evidencia y rollback
+- [x] T7.6 PR con plantilla, evidencia y rollback
 
 ---
 
