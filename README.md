@@ -23,7 +23,7 @@ I build accessible interfaces with React, TypeScript and Next.js, and services w
 | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | ![English introduction with the mountain landscape and audio controls](docs/screenshots/mobile-en.jpg) | ![Spanish navigation drawer with Inicio selected](docs/screenshots/mobile-menu.jpg) | ![Radio Atlas in the single-column English gallery](docs/screenshots/mobile-projects-en.jpg) |
 
-The navigation bar combines the ridge mark and wordmark, a compact music control and the language switch. Switch languages mid-page to keep the current section and the music state. The mobile drawer highlights your current section, includes the player and language switch, and scrolls independently. Close it with Escape, the close button, the backdrop or a section link.
+The navigation bar combines the ridge mark and wordmark, a compact music control and a matching language pill with a small ridge marker under the active locale. Switch languages mid-page to keep the current section and the music state. The mobile drawer highlights your current section, includes the player and language switch, and scrolls independently. Close it with Escape, the close button, the backdrop or a section link.
 
 <details>
 <summary>More screenshots in English and Spanish</summary>

@@ -33,6 +33,15 @@ test("branded navigation, scrolled state and ridge progress", async ({ page }) =
   await expect(brand.locator("img")).toHaveAttribute("src", /\/favicon\.svg$/);
   await expect(brand.locator("img")).toHaveAttribute("alt", "");
   await expect(brand).toContainText("Matias Arias");
+  const chipBox = await page.locator(".site-nav .player-chip").boundingBox();
+  const langBox = await page.locator(".nav-lang .lang-switch").boundingBox();
+  expect(langBox!.height).toBe(chipBox!.height);
+  expect(Math.abs(langBox!.y - chipBox!.y)).toBeLessThanOrEqual(0.5);
+  for (const option of await page.locator(".nav-lang .lang-option").all()) {
+    const optionBox = await option.boundingBox();
+    expect(optionBox!.height).toBeGreaterThanOrEqual(44);
+    expect(optionBox!.width).toBeGreaterThanOrEqual(44);
+  }
   await expect(nav).not.toHaveClass(/is-scrolled/);
   const ridge = page.locator(".nav-ridge-fill");
   await expect(ridge).toHaveAttribute("stroke-dashoffset", "1");

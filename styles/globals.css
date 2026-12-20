@@ -360,7 +360,87 @@
     outline-offset: -3px;
   }
   .nav-drawer-lang {
+    display: flex;
+    align-items: center;
     padding: 0.85rem 0 1.25rem;
+  }
+  .lang-switch {
+    display: inline-flex;
+    height: 44px;
+    align-items: stretch;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: rgba(27, 40, 54, 0.55);
+    box-shadow: inset 0 0 0 1px rgba(182, 199, 250, 0.2);
+    font-family: "Sora Variable", sans-serif;
+    transition:
+      background-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .lang-switch:is(:hover, :focus-within) {
+    background: rgba(27, 40, 54, 0.82);
+    box-shadow: inset 0 0 0 1px rgba(182, 199, 250, 0.42);
+  }
+  .lang-option {
+    position: relative;
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0 4px;
+    color: theme(colors.lake.muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-indent: 0.16em;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .lang-option + .lang-option::before {
+    content: "";
+    position: absolute;
+    top: 13px;
+    bottom: 13px;
+    left: 0;
+    width: 1px;
+    background: rgba(182, 199, 250, 0.16);
+    pointer-events: none;
+  }
+  .lang-option::after {
+    content: "";
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    width: 15px;
+    height: 5px;
+    background: currentColor;
+    clip-path: polygon(0 100%, 24% 50%, 42% 72%, 64% 18%, 100% 100%);
+    opacity: 0.3;
+    transform: translateX(-50%) scaleX(0.65);
+    transform-origin: center bottom;
+    transition:
+      opacity 0.2s,
+      transform 0.2s;
+    pointer-events: none;
+  }
+  .lang-option:is(:hover, :focus-visible) {
+    background: rgba(182, 199, 250, 0.08);
+    color: theme(colors.lake.ivory);
+  }
+  .lang-option[aria-pressed="true"] {
+    background: linear-gradient(180deg, rgba(255, 175, 140, 0.18), rgba(255, 175, 140, 0.05));
+    color: theme(colors.lake.peach);
+  }
+  .lang-option[aria-pressed="true"]::after {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1);
+  }
+  .lang-option:focus-visible {
+    outline: 2px solid theme(colors.lake.ivory);
+    outline-offset: -4px;
+    border-radius: 9999px;
   }
 
   /* Players */

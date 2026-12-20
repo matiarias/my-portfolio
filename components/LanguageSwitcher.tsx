@@ -18,11 +18,7 @@ const LanguageSwitcher = () => {
   };
 
   return (
-    <div
-      role="group"
-      aria-label={content.navigation.changeLanguage}
-      className="inline-flex overflow-hidden rounded-full border border-lake-mist/25 bg-lake-surface p-1 text-xs font-bold tracking-[0.12em]"
-    >
+    <div role="group" aria-label={content.navigation.changeLanguage} className="lang-switch">
       {(["en", "es"] as PortfolioLocale[]).map((locale) => {
         const isActive = locale === activeLocale;
 
@@ -32,7 +28,7 @@ const LanguageSwitcher = () => {
             type="button"
             onClick={() => changeLanguage(locale)}
             aria-pressed={isActive}
-            className={`rounded-full min-w-11 min-h-11 transition focus-visible:outline-lake-ivory focus-visible:outline-offset-0 ${isActive ? "bg-lake-peach text-lake-ink" : "text-lake-muted hover:bg-lake-mist/10 hover:text-lake-mist"}`}
+            className="lang-option"
           >
             {locale.toUpperCase()}
           </button>
