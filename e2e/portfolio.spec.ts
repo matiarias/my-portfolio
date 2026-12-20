@@ -11,7 +11,9 @@ test("locale and project anchors", async ({ page }) => {
     "https://radio-atlas-mu.vercel.app/es",
   );
   await expect(page.locator("#project-1 h3")).toHaveText("Portfolio interactivo");
-  await page.locator(".nav-lang").getByRole("button", { name: "EN", exact: true }).click();
+  const navLang = page.locator(".nav-lang");
+  await expect(navLang.locator(".lang-sweep")).toHaveCount(0);
+  await navLang.getByRole("button", { name: "EN", exact: true }).click();
   await expect(page).toHaveURL(/\/en#projects$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator("#project-1 h3")).toHaveText("Interactive Portfolio");
@@ -19,9 +21,17 @@ test("locale and project anchors", async ({ page }) => {
     "href",
     "https://radio-atlas-mu.vercel.app/en",
   );
-  await page.locator(".nav-lang").getByRole("button", { name: "ES", exact: true }).click();
+  const enOption = navLang.getByRole("button", { name: "EN", exact: true });
+  await expect(enOption).toHaveClass(/lang-option--sweep/);
+  await expect(enOption.locator(".lang-sweep")).toHaveAttribute("aria-hidden", "true");
+  await navLang.getByRole("button", { name: "ES", exact: true }).click();
   await expect(page).toHaveURL(/\/#projects$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  const esOption = navLang.getByRole("button", { name: "ES", exact: true });
+  await expect(esOption).toHaveClass(/lang-option--sweep/);
+  await expect(enOption).not.toHaveClass(/lang-option--sweep/);
+  await expect(enOption.locator(".lang-sweep")).toHaveCount(0);
+  await expect(navLang.locator(".lang-sweep")).toHaveAttribute("aria-hidden", "true");
   expect(errors).toEqual([]);
 });
 
@@ -43,21 +53,22 @@ test("branded navigation, scrolled state and ridge progress", async ({ page }) =
     expect(optionBox!.width).toBeGreaterThanOrEqual(44);
   }
   await expect(nav).not.toHaveClass(/is-scrolled/);
-  const ridge = page.locator(".nav-ridge-fill");
-  await expect(ridge).toHaveAttribute("stroke-dashoffset", "1");
+  const ridgeClip = page.locator("#nav-ridge-clip rect");
+  await expect(ridgeClip).toHaveAttribute("width", "0");
   await page.evaluate(() => {
     document.documentElement.style.scrollBehavior = "auto";
     window.scrollTo(0, 900);
   });
   await expect(nav).toHaveClass(/is-scrolled/);
+  await expect.poll(async () => Number(await ridgeClip.getAttribute("width"))).toBeGreaterThan(0);
+  await expect.poll(async () => Number(await ridgeClip.getAttribute("width"))).toBeLessThan(1200);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await expect
-    .poll(async () => Number(await ridge.getAttribute("stroke-dashoffset")))
-    .toBeLessThan(0.99);
-  await expect
-    .poll(async () => Number(await ridge.getAttribute("stroke-dashoffset")))
-    .toBeGreaterThan(0);
+    .poll(async () => Number(await ridgeClip.getAttribute("width")))
+    .toBeGreaterThan(1199.5);
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(nav).not.toHaveClass(/is-scrolled/);
+  await expect.poll(async () => Number(await ridgeClip.getAttribute("width"))).toBe(0);
 });
 
 test("mobile keyboard, focus and scroll lock", async ({ page }) => {
@@ -193,6 +204,29 @@ test("drawer player reflects playback in the hero deck", async ({ page }) => {
   await expect(page.locator(".player-deck")).toHaveAttribute("data-playing", "true");
   await page.locator(".player-deck .player-toggle").click();
   await expect(page.locator("audio")).toHaveJSProperty("paused", true);
+});
+
+test("player deck ridge follows playback progress", async ({ page }) => {
+  await page.goto("/");
+  const clip = page.locator("#player-ridge-clip rect");
+  const ridge = page.locator(".player-ridge");
+  await expect(ridge).toHaveAttribute("aria-hidden", "true");
+  await expect(clip).toHaveAttribute("width", "0");
+  await page.locator(".player-deck .player-toggle").click();
+  await expect(page.locator("audio")).toHaveJSProperty("paused", false);
+  await expect.poll(async () => Number(await clip.getAttribute("width"))).toBeGreaterThan(0);
+  await page.evaluate(() => {
+    const audio = document.querySelector("audio")!;
+    audio.currentTime = audio.duration / 2;
+  });
+  await expect.poll(async () => Number(await clip.getAttribute("width"))).toBeGreaterThan(100);
+  await expect.poll(async () => Number(await clip.getAttribute("width"))).toBeLessThan(140);
+  await page.locator(".player-deck .player-toggle").click();
+  await expect(page.locator("audio")).toHaveJSProperty("paused", true);
+  await page.evaluate(() => {
+    document.querySelector("audio")!.currentTime = 0;
+  });
+  await expect.poll(async () => Number(await clip.getAttribute("width"))).toBeLessThan(1);
 });
 
 test("music load failure is announced", async ({ page }) => {

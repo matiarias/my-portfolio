@@ -437,6 +437,27 @@
     opacity: 1;
     transform: translateX(-50%) scaleX(1);
   }
+  .lang-sweep {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .lang-sweep::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      transparent 28%,
+      rgba(255, 175, 140, 0.46) 46%,
+      rgba(246, 241, 233, 0.26) 54%,
+      transparent 72%
+    );
+    transform: translateX(-125%);
+    animation: lang-sweep 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  }
   .lang-option:focus-visible {
     outline: 2px solid theme(colors.lake.ivory);
     outline-offset: -4px;
@@ -452,7 +473,7 @@
     min-height: 64px;
     align-items: center;
     gap: 0.85rem;
-    padding: 0.5rem 0.95rem 0.5rem 0.55rem;
+    padding: 0.5rem 0.95rem 0.95rem 0.55rem;
     border: 1px solid rgba(182, 199, 250, 0.18);
     border-radius: 18px;
     background: linear-gradient(180deg, rgba(27, 40, 54, 0.78), rgba(16, 25, 35, 0.62));
@@ -537,6 +558,30 @@
   }
   .player-time-sep {
     color: rgba(182, 199, 250, 0.45);
+  }
+  .player-ridge {
+    position: absolute;
+    bottom: 0.4rem;
+    left: 0.95rem;
+    width: calc(100% - 1.9rem);
+    height: 6px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .player-ridge-track,
+  .player-ridge-fill {
+    fill: none;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .player-ridge-track {
+    stroke: rgba(182, 199, 250, 0.22);
+  }
+  .player-ridge-fill {
+    stroke: theme(colors.lake.peach);
+    opacity: 0.9;
   }
   .meter {
     display: inline-flex;
@@ -1862,6 +1907,32 @@
   }
 }
 
+@keyframes lang-sweep {
+  from {
+    opacity: 0.95;
+    transform: translateX(-125%);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(125%);
+  }
+}
+
+@keyframes crest-sweep {
+  0% {
+    opacity: 0.4;
+    transform: translateX(-50%) scaleX(0.2);
+  }
+  55% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1.25);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+
 @keyframes breathe {
   0%,
   100% {
@@ -1892,6 +1963,9 @@
   }
   .hero-copy .hero-console {
     animation-delay: 0.17s;
+  }
+  .lang-option--sweep::after {
+    animation: crest-sweep 0.52s cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 

@@ -1,7 +1,7 @@
 # My Portfolio — UI Refresh · Plan de continuidad
 
 > Documento de traspaso para retomar la implementación con cualquier agente/modelo.
-> Estado: **NO INICIADO** · Última actualización: 2026-12-19
+> Estado: **COMPLETADO** (implementación y verificación; pendiente aprobación visual y merge) · Última actualización: 2026-12-20
 > Repo: https://github.com/matiarias/my-portfolio
 > Base: `main` @ `0bc559c07932e8d9eb31dcaa1e5da90915b27d28` (merge del 2026-12-18)
 > Branch de trabajo: `feat/ui-refresh`
@@ -1177,127 +1177,7 @@ docs/screenshots/*
 
 ```text
 2026-12-19 · Plan creado · sin commit · Revisión completa del repo y decisiones D1–D9.
-```
-
----
-
-## 15. Instrucciones para retomar con otro agente
-
-1. Leer este documento completo.
-2. Verificar el estado real:
-   ```powershell
-   git status
-   git branch --show-current
-   git log --oneline -5
-   ```
-3. Si no existe la carpeta/repo, ejecutar Etapa 0.
-4. Si existe, `npm ci` si falta `node_modules`.
-5. Correr la línea base (sección 12). No avanzar si falla.
-6. Abrir la sección 1 y buscar la primera tarea sin marcar.
-7. Implementar solo esa tarea; respetar invariantes (3.2).
-8. Actualizar tests y docs en la misma etapa.
-9. Marcar la tarea y registrar fecha/commit/notas.
-10. Commit pequeño con el prefijo correspondiente.
-11. Al terminar una etapa, correr la verificación completa y actualizar capturas si cambió la UI.
-
-**Nunca**:
-
-- Cambiar el encuadre 2:1 ni las coordenadas de la luz.
-- Ocultar logros en acordeones.
-- Introducir partículas.
-- Mover imágenes en hover/foco.
-- Inventar contenido profesional.
-- Dejar cadenas solo en un idioma.
-- Hacer un commit gigante con toda la UI.
-
----
-
-## 16. Definición de “terminado”
-
-El refresh está terminado cuando:
-
-- Todas las tareas del tablero están marcadas.
-- La verificación completa pasa.
-- El PR está abierto con evidencia y CI verde.
-- README, DESIGN, AGENTS y CLAUDE reflejan la UI nueva.
-- Las capturas ES/EN desktop/mobile están actualizadas.
-- El dueño revisó el prototipo en local y aprobó el resultado.## 12. Comandos de verificación (copiar/pegar)
-
-```powershell
-npm run format:check
-npm run lint
-npm run typecheck
-npm test
-npm run build
-npm run test:e2e
-npm audit --package-lock-only --include=dev --audit-level=high
-```
-
-Playwright:
-
-```powershell
-npx playwright install chromium firefox webkit
-$env:PLAYWRIGHT_PORT=3100
-npm run test:e2e
-```
-
-Desarrollo:
-
-```powershell
-npm run dev
-# http://localhost:3000/ (ES)
-# http://localhost:3000/en (EN)
-```
-
----
-
-## 13. Archivos que se van a tocar
-
-```text
-pages/_app.tsx
-pages/_document.tsx
-pages/index.tsx
-components/AudioProvider.tsx        (nuevo)
-components/PlayerDeck.tsx           (nuevo)
-components/PlayerChip.tsx           (nuevo)
-components/RidgeProgress.tsx        (nuevo)
-components/Reveal.tsx               (nuevo)
-components/NavBar.tsx
-components/Hero.tsx
-components/Landscape.tsx
-components/MusicBar.tsx             (reemplazado/eliminado)
-components/About.tsx
-components/Experience.tsx
-components/Projects.tsx
-components/Contact.tsx
-components/Footer.tsx
-components/TitleSections.tsx        (opcional)
-hooks/useAudio.ts                   (nuevo)
-hooks/useLocalTime.ts               (nuevo)
-hooks/useScrollProgress.ts          (nuevo)
-data/portfolioContent.ts
-types/index.ts
-styles/globals.css
-tailwind.config.ts                  (solo si hace falta)
-test/portfolio.test.tsx
-test/audio.test.tsx                 (nuevo)
-e2e/portfolio.spec.ts
-e2e/accessibility.chromium.spec.ts
-README.md
-DESIGN.md
-AGENTS.md
-CLAUDE.md
-docs/screenshots/*
-```
-
----
-
-## 14. Registro de progreso
-
-> Agregar una línea por tarea cerrada: fecha · tarea · commit · notas.
-
-```text
-2026-12-19 · Plan creado · sin commit · Revisión completa del repo y decisiones D1–D9.
+2026-12-20 · Seguimiento post-refresh · feat/ui-refresh · Cordillera del navbar con clipPath (corrige relleno invertido arriba y tramo sin llenar al final), cordillera de progreso del track en PlayerDeck, barrido de cresta al cambiar idioma, tests unitarios/e2e y capturas de home y estados actualizadas.
 ```
 
 ---
