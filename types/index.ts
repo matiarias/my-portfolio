@@ -53,6 +53,7 @@ export interface PortfolioContent {
     openMenu: string;
     closeMenu: string;
     changeLanguage: string;
+    brandLabel: string;
     links: Array<{ href: string; label: string }>;
   };
   social: {
@@ -61,15 +62,41 @@ export interface PortfolioContent {
     email: string;
   };
   role: string;
-  hero: { location: string; work: string; description: string; contactCta: string };
+  hero: {
+    location: string;
+    work: string;
+    description: string;
+    contactCta: string;
+    availability: string;
+    localTimeLabel: string;
+  };
   about: {
     title: string;
     description: string[];
-    agents: { title: string; workflow: string; context: string; example: string; link: string };
+    facts: {
+      baseLabel: string;
+      base: string;
+      availabilityLabel: string;
+      availability: string;
+      focusLabel: string;
+      focus: string;
+    };
+    agents: {
+      title: string;
+      workflow: string;
+      context: string;
+      example: string;
+      link: string;
+      toolsLabel: string;
+      tools: string[];
+      stepsLabel: string;
+      steps: string[];
+    };
     highlights: Array<{ title: string; description: string }>;
   };
   experience: {
     title: string;
+    technologiesLabel: string;
     items: Record<
       number,
       {
@@ -84,6 +111,11 @@ export interface PortfolioContent {
     title: string;
     githubLabel: string;
     deployLabel: string;
+    featuredLabel: string;
+    viewLabel: string;
+    viewGrid: string;
+    viewList: string;
+    technologiesLabel: string;
     items: Record<number, { title: string; description: string }>;
   };
   contact: {
@@ -99,11 +131,18 @@ export interface PortfolioContent {
     title: string;
     email: string;
     linkedin: string;
+    availability: string;
+    localTimeLabel: string;
+    profilesLabel: string;
   };
 
   music: {
     play: string;
     pause: string;
     error: string;
+    nowPlaying: string;
+    paused: string;
+    trackTitle: string;
+    trackMeta: string;
   };
 }

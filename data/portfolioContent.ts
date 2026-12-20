@@ -16,6 +16,7 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
       openMenu: "Open navigation menu",
       closeMenu: "Close navigation menu",
       changeLanguage: "Change language",
+      brandLabel: "Matias Arias — Home",
       links: [
         {
           href: "#home",
@@ -51,6 +52,8 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
       description:
         "I build accessible interfaces with React, TypeScript and Next.js. I develop services with Node.js and NestJS and use AI agents throughout my work.",
       location: "San Juan, Argentina",
+      availability: "Open to remote roles",
+      localTimeLabel: "Local time in San Juan",
     },
     about: {
       title: "About Me",
@@ -58,6 +61,14 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
         "I’m a Software Engineer based in San Juan, Argentina. I specialize in frontend engineering and care about keeping products accessible and easy to maintain as they grow.",
         "I spent over three years on the Investments team at Santander Tecnología Argentina. I worked on web and mobile transactions, from the first designs in Figma to rollout, monitoring and incident resolution in production.",
       ],
+      facts: {
+        baseLabel: "Based in",
+        base: "San Juan, Argentina",
+        availabilityLabel: "Availability",
+        availability: "Open to remote roles",
+        focusLabel: "Focus",
+        focus: "Frontend · Accessibility",
+      },
       highlights: [
         {
           title: "Architecture and development",
@@ -79,10 +90,15 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
         example:
           "For Interactive Portfolio, I used OpenCode to plan the initial architecture and Codex to research and implement features. I set up GitHub Actions to run lint, type checks and tests. With Playwright, I verify in three browsers that music keeps playing when a dialog opens and stops when the visitor switches to reading mode. If a check fails, I track down the cause, fix the code and test the flow again.",
         link: "Explore Interactive Portfolio",
+        toolsLabel: "Tools I work with",
+        tools: ["Claude Code", "OpenAI Codex", "OpenCode", "GitHub Copilot", "Devin"],
+        stepsLabel: "How I work with agents",
+        steps: ["Explore", "Specify", "Plan", "Verify"],
       },
     },
     experience: {
       title: "Experience",
+      technologiesLabel: "Technologies",
       items: {
         "1": {
           position: "Software Engineer",
@@ -121,6 +137,11 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
       title: "Projects",
       githubLabel: "GitHub",
       deployLabel: "View project",
+      featuredLabel: "Featured",
+      viewLabel: "Project view",
+      viewGrid: "Grid",
+      viewList: "List",
+      technologiesLabel: "Technologies",
       items: {
         "7": {
           title: "Radio Atlas",
@@ -159,6 +180,9 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
       title: "Contact",
       email: "Email",
       linkedin: "LinkedIn",
+      availability: "Open to remote roles",
+      localTimeLabel: "Local time in San Juan",
+      profilesLabel: "Profiles",
       copy: "Copy email",
       copied: "Email copied",
       failed: "Select the email and copy it manually.",
@@ -174,6 +198,10 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
       play: "Play background music",
       pause: "Pause background music",
       error: "Music could not be played.",
+      nowPlaying: "Now playing",
+      paused: "Background music",
+      trackTitle: "Retro Evenings",
+      trackMeta: "Lofi from Punta Negra",
     },
     role: "Software Engineer",
   },
@@ -192,6 +220,7 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
       openMenu: "Abrir menú de navegación",
       closeMenu: "Cerrar menú de navegación",
       changeLanguage: "Cambiar idioma",
+      brandLabel: "Matias Arias — Inicio",
       links: [
         {
           href: "#home",
@@ -227,6 +256,8 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
       description:
         "Creo interfaces accesibles con React, TypeScript y Next.js. Desarrollo servicios con Node.js y NestJS e integro agentes de IA en mi trabajo.",
       location: "San Juan, Argentina",
+      availability: "Abierto a roles remotos",
+      localTimeLabel: "Hora local en San Juan",
     },
     about: {
       title: "Sobre mí",
@@ -234,6 +265,14 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
         "Soy Software Engineer de San Juan, Argentina. Me especializo en frontend y me interesa que los productos sigan siendo accesibles y fáciles de mantener a medida que crecen.",
         "Durante más de tres años trabajé en el equipo de Inversiones de Santander Tecnología Argentina. Desarrollé flujos transaccionales para web y móvil, desde los diseños en Figma hasta el despliegue, el monitoreo y la resolución de incidentes en producción.",
       ],
+      facts: {
+        baseLabel: "Base",
+        base: "San Juan, Argentina",
+        availabilityLabel: "Disponibilidad",
+        availability: "Abierto a roles remotos",
+        focusLabel: "Enfoque",
+        focus: "Frontend · Accesibilidad",
+      },
       highlights: [
         {
           title: "Arquitectura y desarrollo",
@@ -255,10 +294,15 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
         example:
           "En el proyecto «Portfolio interactivo» usé OpenCode para definir la arquitectura inicial y Codex para investigar e implementar funcionalidades. Configuré GitHub Actions para ejecutar el linter, verificar los tipos y correr las pruebas. Con Playwright compruebo en tres navegadores que la música siga sonando al abrir un diálogo y se detenga al pasar al modo lectura. Si algo falla, investigo la causa, corrijo el código y vuelvo a probar el recorrido.",
         link: "Ver Portfolio interactivo",
+        toolsLabel: "Herramientas con las que trabajo",
+        tools: ["Claude Code", "OpenAI Codex", "OpenCode", "GitHub Copilot", "Devin"],
+        stepsLabel: "Cómo trabajo con agentes",
+        steps: ["Explorar", "Especificar", "Planificar", "Verificar"],
       },
     },
     experience: {
       title: "Experiencia",
+      technologiesLabel: "Tecnologías",
       items: {
         "1": {
           position: "Software Engineer",
@@ -297,6 +341,11 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
       title: "Proyectos",
       githubLabel: "GitHub",
       deployLabel: "Ver proyecto",
+      featuredLabel: "Destacado",
+      viewLabel: "Vista de proyectos",
+      viewGrid: "Cuadrícula",
+      viewList: "Lista",
+      technologiesLabel: "Tecnologías",
       items: {
         "7": {
           title: "Radio Atlas",
@@ -338,6 +387,9 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
       title: "Contacto",
       email: "Email",
       linkedin: "LinkedIn",
+      availability: "Abierto a roles remotos",
+      localTimeLabel: "Hora local en San Juan",
+      profilesLabel: "Perfiles",
       copy: "Copiar email",
       copied: "Email copiado",
       failed: "Seleccioná el email y copialo manualmente.",
@@ -353,6 +405,10 @@ export const portfolioContent: Record<PortfolioLocale, PortfolioContent> = {
       play: "Reproducir música de fondo",
       pause: "Pausar música de fondo",
       error: "No se pudo reproducir la música.",
+      nowPlaying: "Reproduciendo",
+      paused: "Música de fondo",
+      trackTitle: "Retro Evenings",
+      trackMeta: "Lofi desde Punta Negra",
     },
     role: "Software Engineer",
   },

@@ -20,6 +20,11 @@ export default class PortfolioDocument extends Document<PortfolioDocumentProps> 
       <Html lang={this.props.locale}>
         <Head />
         <body>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: "document.documentElement.classList.add('js');",
+            }}
+          />
           <Main />
           <NextScript />
         </body>
